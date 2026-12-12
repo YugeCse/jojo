@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://ck100sgqsh7tn"]
+
+[ext_resource type="Script" uid="uid://b4oer7rdw5tbm" path="res://Views/Scenes/MainScene.cs" id="1_e501t"]
+[ext_resource type="PackedScene" uid="uid://bw3hl0q2wvg3n" path="res://Views/Characters/EnemyCharacter.tscn" id="1_oh6pp"]
+[ext_resource type="Texture2D" uid="uid://b6y4en1w62tdb" path="res://Assets/Textures/background/background_color.png" id="2_wtppf"]
+[ext_resource type="Texture2D" uid="uid://bh4wt55iixjht" path="res://Assets/Textures/background/jungle_paralax_bg1.png" id="3_mlbpb"]
+[ext_resource type="Texture2D" uid="uid://bbpi530v2w35y" path="res://Assets/Textures/background/jungle_paralax_bg2.png" id="4_y5qbx"]
+[ext_resource type="Texture2D" uid="uid://jquarxwb8j2v" path="res://Assets/Textures/background/clouds1.png" id="5_3lg67"]
+[ext_resource type="Texture2D" uid="uid://rfxig4xmis6t" path="res://Assets/Textures/background/clouds2.png" id="6_rl1wr"]
+
+[node name="MainScene" type="Node2D" unique_id=865778081 node_paths=PackedStringArray("Camera", "EnemyNode")]
+script = ExtResource("1_e501t")
+Camera = NodePath("Camera2D")
+EnemyNode = NodePath("EnemyCharacter")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=172405541]
+limit_left = 0
+limit_top = 0
+limit_right = 2500
+limit_bottom = 176
+
+[node name="BackgroundColor" type="Sprite2D" parent="." unique_id=1669998270]
+position = Vector2(1252.4999, 90.99999)
+scale = Vector2(6.5234365, 0.9074074)
+texture = ExtResource("2_wtppf")
+
+[node name="FarParallax2D" type="Parallax2D" parent="." unique_id=344721560]
+scroll_scale = Vector2(0.3, 0.3)
+repeat_size = Vector2(450, 0)
+repeat_times = 10
+limit_begin = Vector2(0, -10000000)
+limit_end = Vector2(2500, 10000000)
+
+[node name="Sprite2D" type="Sprite2D" parent="FarParallax2D" unique_id=388238168]
+position = Vector2(228.00002, 92.3125)
+scale = Vector2(1.1835938, 1.271412)
+texture = ExtResource("3_mlbpb")
+offset = Vector2(1900, 0)
+
+[node name="Far2Parallax2D" type="Parallax2D" parent="." unique_id=1385380150]
+scroll_scale = Vector2(0.5, 0.5)
+repeat_size = Vector2(380, 0)
+repeat_times = 11
+limit_begin = Vector2(0, 0)
+limit_end = Vector2(2500, 10000000)
+
+[node name="Sprite2D" type="Sprite2D" parent="Far2Parallax2D" unique_id=1522398358]
+position = Vector2(201, 72)
+texture = ExtResource("4_y5qbx")
+offset = Vector2(1890, 0)
+
+[node name="SkyParallax2D" type="Parallax2D" parent="." unique_id=892628022]
+repeat_size = Vector2(200, 0)
+autoscroll = Vector2(-5, 0)
+repeat_times = 10
+limit_begin = Vector2(0, 0)
+limit_end = Vector2(2500, 180)
+
+[node name="Sprite2D" type="Sprite2D" parent="SkyParallax2D" unique_id=2043101839]
+position = Vector2(43.000004, 15)
+scale = Vector2(0.34537572, 0.47368428)
+texture = ExtResource("5_3lg67")
+offset = Vector2(3200, 0)
+
+[node name="Sprite2D2" type="Sprite2D" parent="SkyParallax2D" unique_id=164288441]
+position = Vector2(141.5, 20.5)
+scale = Vector2(0.2563025, 0.26000002)
+texture = ExtResource("6_rl1wr")
+offset = Vector2(3500, 0)
+
+[node name="MapContainer" type="Node2D" parent="." unique_id=551135692]
+
+[node name="EnemyCharacter" parent="." unique_id=1825914784 instance=ExtResource("1_oh6pp")]
+position = Vector2(36, 49)

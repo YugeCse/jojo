@@ -1,0 +1,9 @@
+[[configurations]]
+id = "godot:project"
+name = "Godot Project"
+kind = "godot"
+command = "/Applications/Godot.app/Contents/MacOS/Godot"
+args = ["--path", "."]
+debug-adapter = "netcoredbg"
+params = { executable = "/Applications/Godot.app/Contents/MacOS/Godot", projectDir = "", scene = "" }
+before-launch = [{ kind = "command", target = "dotnet build -c Debug" }]

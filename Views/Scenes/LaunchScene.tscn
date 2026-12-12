@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://b5d2jfaerehi7"]
+
+[ext_resource type="Script" uid="uid://ru1x35sn8his" path="res://Views/Scenes/LaunchScene.cs" id="1_np83e"]
+[ext_resource type="Texture2D" uid="uid://bf5ogd76wcl5h" path="res://Assets/Textures/titlescreen/title_screen.png" id="2_u2k2j"]
+[ext_resource type="PackedScene" uid="uid://ck100sgqsh7tn" path="res://Views/Scenes/MainScene.tscn" id="2_uq3wr"]
+[ext_resource type="SpriteFrames" uid="uid://wdemih7kmfl0" path="res://Assets/Resources/launch_sprite_frames.tres" id="3_uq3wr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3svis"]
+atlas = ExtResource("2_u2k2j")
+region = Rect2(0, 0, 320.5, 180)
+
+[node name="LaunchScene" type="Control" unique_id=1440176578 node_paths=PackedStringArray("SplashTexture")]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_np83e")
+MainScene = ExtResource("2_uq3wr")
+SplashTexture = NodePath("TextureRect")
+LaunchSpriteFramesResource = ExtResource("3_uq3wr")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2088212891]
+layout_mode = 0
+offset_right = 320.0
+offset_bottom = 180.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_3svis")
