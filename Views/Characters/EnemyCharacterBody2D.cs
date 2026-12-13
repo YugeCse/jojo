@@ -17,6 +17,7 @@ public partial class EnemyCharacterBody2D : CharacterBody2D, EnemyActorBase
     [Export]
     public CollisionShape2D BodyCollisionShape { get; set; }
 
+    [Export]
     public Area2D PerceptionArea { get; set; }
 
     [Export]
@@ -27,19 +28,32 @@ public partial class EnemyCharacterBody2D : CharacterBody2D, EnemyActorBase
 
     public List<Node2D> PerceptionTargets { get; set; }
 
+    [Export]
     public double PerceptionRadius { get; set; }
 
     public Node2D ChaseTarget { get; set; }
 
+    [Export]
     public double ChaseRadius { get; set; }
 
     public Vector2 InvestigatePosition { get; set; }
 
     public Node2D AttackTarget { get; set; }
 
+    [Export]
     public double AttackRaidus { get; set; }
 
-    public void UpdateFacingDirection(Vector2 direction)
+    [Export]
+    public double Speed { get; set; }
+
+    [Export]
+    public double Gravity { get; set; }
+
+    /// <summary>
+    /// 更新精灵朝向向量
+    /// </summary>
+    /// <param name="direction"></param>
+    public virtual void UpdateFacingDirection(Vector2 direction)
     {
     }
 
