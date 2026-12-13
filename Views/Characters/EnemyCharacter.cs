@@ -16,6 +16,7 @@ public partial class EnemyCharacter : EnemyCharacterBody2D
         base._Ready();
         if (Speed <= 0) Speed = 80.0;
         if (Gravity <= 0) Gravity = -98.0;
+        SetProcessInput(true);
         Agent = new EnemyDefaultAgent<EnemyCharacter>(this);
     }
 
@@ -29,7 +30,7 @@ public partial class EnemyCharacter : EnemyCharacterBody2D
         if (!IsOnFloor())
             newDir.Y = -1.0f * (float)Gravity;
         else newDir.Y = dir.Y;
-        Velocity = newDir;
+        Velocity = new Vector2(newDir.X * (float)Speed, newDir.Y);
         MoveAndSlide();
     }
 
