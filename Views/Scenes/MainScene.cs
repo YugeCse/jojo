@@ -16,7 +16,11 @@ public partial class MainScene : Node2D
     public override void _PhysicsProcess(double delta)
     {
         base._PhysicsProcess(delta);
-        Camera.GlobalPosition = EnemyNode.GlobalPosition;
+        if (EnemyNode != null &&
+            IsInstanceValid(EnemyNode))
+        {
+            Camera.GlobalPosition = EnemyNode.GlobalPosition;
+        }
     }
 
 }

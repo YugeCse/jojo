@@ -26,6 +26,16 @@ public interface EnemyActorBase : IActor
     public AnimatedSprite2D AnimatedSprite { get; set; }
 
     /// <summary>
+    /// 巡逻点位
+    /// </summary>
+    public Vector2 PatrolPostion { get; set; }
+
+    /// <summary>
+    /// 巡逻半径
+    /// </summary>
+    public double PatrolRadius { get; set; }
+
+    /// <summary>
     /// 感知目标
     /// </summary>
     public List<Node2D> PerceptionTargets { get; set; }
@@ -85,5 +95,11 @@ public interface EnemyActorBase : IActor
     /// </summary>
     /// <param name="direction"></param>
     public void UpdateFacingDirection(Vector2 direction);
+
+    /// <summary>
+    /// 更新精灵动画
+    /// </summary>
+    /// <param name="targetAnimName"></param>
+    public void UpdateAnimatedSprite(string targetAnimName = null);
 
 }

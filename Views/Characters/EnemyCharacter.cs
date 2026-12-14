@@ -22,16 +22,64 @@ public partial class EnemyCharacter : EnemyCharacterBody2D
 
     public override void _PhysicsProcess(double delta)
     {
+        if (IsDamage()) return;
         base._PhysicsProcess(delta);
         Agent?.Update(delta);
-        var dir = Input.GetVector("ui_left", "ui_right", "ui_up", "ui_down")
-            .To4DirectionVector2();
-        var newDir = new Vector2(dir.X, 0f);
-        if (!IsOnFloor())
-            newDir.Y = -1.0f * (float)Gravity;
-        else newDir.Y = dir.Y;
-        Velocity = new Vector2(newDir.X * (float)Speed, newDir.Y);
+        Velocity = new Vector2(Velocity.X,
+            !IsOnFloor() ? (float)Gravity * -1f : Velocity.Y);
+        UpdateAnimatedSprite(); //更新动画精灵
         MoveAndSlide();
+    }
+
+    public override void UpdateFacingDirection(Vector2 direction)
+    {
+        base.UpdateFacingDirection(direction);
+        AnimatedSprite.FlipH = direction.X <= 0.0f;
+    }
+
+    /// <summary>
+    /// 更新动画精灵
+    /// </summary>
+    public override void UpdateAnimatedSprite(string targetAnimName = null)
+    {
+        if (Agent == null ||
+            !IsInstanceValid(AnimatedSprite)) return;
+        string animName;
+        if (targetAnimName == null)
+        {
+            animName = Agent.AiState switch
+            {
+                EnemyAiState.None => "idle",
+                EnemyAiState.Patrol => "run",
+                EnemyAiState.Investigate => "run",
+                EnemyAiState.Attack => "shoot",
+                _ => "idle"
+            };
+        }
+        else animName = targetAnimName;
+        if (animName != AnimatedSprite.Animation)
+        {
+            AnimatedSprite.Animation = animName;
+            AnimatedSprite.Play(); //播放新动画
+        }
+    }
+
+    /// <summary>
+    /// 获取是否被摧毁
+    /// </summary>
+    /// <returns></returns>
+    private bool IsDamage()
+    {
+        if (BodyCollisionShape == null) return false;
+        var rect = GetViewport().GetVisibleRect();
+        var bodyShape = BodyCollisionShape.Shape;
+        var bodyShapeSize = bodyShape.GetRect().Size;
+        if (GlobalPosition.Y > rect.Size.Y + bodyShapeSize.Y)
+        {
+            QueueFree();
+            return true;
+        }
+        return false;
     }
 
 }

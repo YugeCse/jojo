@@ -21,7 +21,7 @@ public enum EnemyAiState
     /// <summary>
     /// 调查
     /// </summary>
-    investigate,
+    Investigate,
     /// <summary>
     /// 攻击
     /// </summary>

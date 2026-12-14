@@ -17,11 +17,11 @@ public class EnemyDefaultAgent<A> : IAgent<A, EnemyAiState> where A : EnemyActor
         ActorStrategy = new EnemyDefaultStrategy<A>();
     }
 
-    public EnemyAiState AiState { get; private set; }
-
     public A Actor { get; private set; }
 
-    public IBehavior<A> CurrentBehavior { get; set; }
+    public EnemyAiState AiState { get; private set; } = EnemyAiState.None;
+
+    public IBehavior<A> CurrentBehavior { get; set; } = new EnemyNoneBehavior<A>();
 
     private BehaviorResult? lastBehaviorResult;
 

@@ -211,34 +211,34 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 0.5,
 "texture": SubResource("AtlasTexture_s4iud")
 }, {
-"duration": 1.0,
+"duration": 0.5,
 "texture": SubResource("AtlasTexture_tjcee")
 }, {
-"duration": 1.0,
+"duration": 0.5,
 "texture": SubResource("AtlasTexture_u42ms")
 }, {
-"duration": 1.0,
+"duration": 0.5,
 "texture": SubResource("AtlasTexture_06hhi")
 }, {
-"duration": 1.0,
+"duration": 0.5,
 "texture": SubResource("AtlasTexture_2cqcq")
 }, {
-"duration": 1.0,
+"duration": 0.5,
 "texture": SubResource("AtlasTexture_o7l7e")
 }, {
-"duration": 1.0,
+"duration": 0.5,
 "texture": SubResource("AtlasTexture_6fj6y")
 }, {
-"duration": 1.0,
+"duration": 0.5,
 "texture": SubResource("AtlasTexture_hehxg")
 }, {
-"duration": 1.0,
+"duration": 0.5,
 "texture": SubResource("AtlasTexture_0u1c7")
 }, {
-"duration": 1.0,
+"duration": 0.5,
 "texture": SubResource("AtlasTexture_pruin")
 }],
 "loop": 1,
@@ -257,8 +257,8 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gchem"]
-height = 22.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p1k7t"]
+size = Vector2(11, 18)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_gchem"]
 radius = 29.017237
@@ -275,11 +275,13 @@ metadata/_custom_type_script = "uid://cmdyvuoxovsk6"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1654121584]
 sprite_frames = SubResource("SpriteFrames_f8wst")
-animation = &"idle"
+animation = &"run"
 autoplay = "idle"
 
 [node name="BodyCollisionShape2D" type="CollisionShape2D" parent="." unique_id=2017662041]
-shape = SubResource("CapsuleShape2D_gchem")
+position = Vector2(-0.5, 2)
+shape = SubResource("RectangleShape2D_p1k7t")
+debug_color = Color(0.53803414, 0.70196074, 0.22682863, 0.41960785)
 
 [node name="PerceptionArea2D" type="Area2D" parent="." unique_id=1076082573]
 

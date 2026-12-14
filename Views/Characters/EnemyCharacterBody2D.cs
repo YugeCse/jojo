@@ -49,6 +49,17 @@ public partial class EnemyCharacterBody2D : CharacterBody2D, EnemyActorBase
     [Export]
     public double Gravity { get; set; }
 
+    public Vector2 PatrolPostion { get; set; }
+
+    [Export]
+    public double PatrolRadius { get; set; } = 30;
+
+    public override void _Ready()
+    {
+        base._Ready();
+        PatrolPostion = GlobalPosition;
+    }
+
     /// <summary>
     /// 更新精灵朝向向量
     /// </summary>
@@ -57,4 +68,11 @@ public partial class EnemyCharacterBody2D : CharacterBody2D, EnemyActorBase
     {
     }
 
+    /// <summary>
+    /// 更新精灵动画
+    /// </summary>
+    /// <param name="targetAnimName"></param>
+    public virtual void UpdateAnimatedSprite(string targetAnimName = null)
+    {
+    }
 }

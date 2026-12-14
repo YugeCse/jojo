@@ -21,20 +21,28 @@ public class EnemyDefaultStrategy<A> :
             _IsRandomInit = true;
             _Random.Randomize();
         }
-        if (ctx.LastExecResult.Value.Status == BehaviorStatus.Running)
+        var lastAiState = ctx.CurrentState;
+        var lastExecStatus = ctx.LastExecResult.Value.Status;
+        if (lastExecStatus == BehaviorStatus.Running)
         {
-            return AgentResult.Success(ctx.CurrentState);
+            return AgentResult.Success(lastAiState);
         }
-        else if (ctx.CurrentState == EnemyAiState.None)
+        bool lastBehaviorComplete =
+            lastExecStatus == BehaviorStatus.Success ||
+                lastExecStatus == BehaviorStatus.Failed;
+        if (lastBehaviorComplete &&
+            lastAiState == EnemyAiState.Patrol)
+        {
+            var index = _Random.RandiRange(0, 1);
+            List<EnemyAiState> states =
+                [EnemyAiState.Patrol, EnemyAiState.None];
+            return AgentResult.Success(states[index]);
+        }
+        else if (lastBehaviorComplete &&
+            lastAiState == EnemyAiState.None)
         {
             return AgentResult.Success(EnemyAiState.Patrol);
         }
-        else if (ctx.CurrentState == EnemyAiState.Patrol)
-        {
-            var index = _Random.RandiRange(0, 1);
-            List<EnemyAiState> states = [EnemyAiState.Patrol, EnemyAiState.None];
-            return AgentResult.Success(states[index]);
-        }
-        return AgentResult.Success();
+        return AgentResult.Failed("决策失败☹️ 等待下次处理");
     }
 }
