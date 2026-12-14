@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cr1pg27s2h5yc"]
+
+[ext_resource type="Script" uid="uid://65l8o2ymenv8" path="res://Views/Characters/PlayerCharacter.cs" id="1_8kktr"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8kktr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ii20l"]
+
+[node name="PlayerCharacter" type="CharacterBody2D" unique_id=734457267]
+script = ExtResource("1_8kktr")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=728163290]
+sprite_frames = SubResource("SpriteFrames_8kktr")
+
+[node name="BodyCollisionShape2D" type="CollisionShape2D" parent="." unique_id=1119245448]
+shape = SubResource("RectangleShape2D_ii20l")
