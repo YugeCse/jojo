@@ -27,7 +27,6 @@ public class EnemyNoneBehavior<A> : IBehavior<A> where A : EnemyActorBase
 
     public BehaviorResult Execute(A Actor, double delta)
     {
-        GD.Print("正在执行: EnemyNoneBehavior");
         _RestTime -= (float)delta;
         if (_RestTime > 0f)
             return BehaviorResult.Running();
@@ -89,8 +88,7 @@ public class EnemyPatrolBehavior<A> : IBehavior<A> where A : EnemyActorBase
     public BehaviorResult Execute(A actor, double delta)
     {
         var dist = MathF.Abs(_NextPosition.X - actor.GlobalPosition.X);
-        GD.Print($"距离目标：{dist}");
-        if (dist < 8.0f)
+        if (dist < 5.0f)
         {
             return BehaviorResult.Success();
         }
@@ -110,7 +108,12 @@ public class EnemyPatrolBehavior<A> : IBehavior<A> where A : EnemyActorBase
                 _TryCount += 1;
                 GD.Print("执行巡逻时，被卡住...");
                 actor.UpdateAnimatedSprite("idle");
-                SelectNextPosition(actor);
+                if (_TryCount > 3)
+                {
+                    _StuckTime = 0;
+                    _TryCount = 0;
+                    SelectNextPosition(actor);
+                }
                 return BehaviorResult.Running();
             }
         }
