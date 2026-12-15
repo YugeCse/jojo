@@ -97,27 +97,15 @@ public partial class PlayerCharacter : CharacterBody2D, IActor
     {
         if (_jumpCount > 0 && _jumpCount < MaxJumpCount)
         {
-            if (AnimatedSprite.Animation != "jump")
-            {
-                AnimatedSprite.Animation = "jump";
-                AnimatedSprite.Play();
-            }
+            AnimatedSprite.PlayAnimation("jump");
         }
         else if (MathF.Abs(Velocity.X) > 0.001f)
         {
-            if (AnimatedSprite.Animation != "run")
-            {
-                AnimatedSprite.Animation = "run";
-                AnimatedSprite.Play();
-            }
+            AnimatedSprite.PlayAnimation("run");
         }
         else
         {
-            if (AnimatedSprite.Animation != "idle")
-            {
-                AnimatedSprite.Animation = "idle";
-                AnimatedSprite.Play();
-            }
+            AnimatedSprite.PlayAnimation("idle");
         }
         AnimatedSprite.FlipH = _facingDir == Vector2.Left;
     }
