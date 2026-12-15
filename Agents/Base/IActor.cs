@@ -9,6 +9,11 @@ public interface IActor
 {
 
     /// <summary>
+    /// 运动速度
+    /// </summary>
+    double Speed { get; set; }
+
+    /// <summary>
     /// 向量速度
     /// </summary>
     Vector2 Velocity { get; set; }

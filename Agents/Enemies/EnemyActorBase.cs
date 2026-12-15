@@ -11,11 +11,6 @@ public interface EnemyActorBase : IActor
 {
 
     /// <summary>
-    /// 移动速度
-    /// </summary>
-    public double Speed { get; set; }
-
-    /// <summary>
     /// 物理重力
     /// </summary>
     public double Gravity { get; set; }

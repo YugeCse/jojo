@@ -96,7 +96,6 @@ public class EnemyPatrolBehavior<A> : IBehavior<A> where A : EnemyActorBase
         if (!_LastPosition.HasValue)
         {
             _LastPosition = actor.GlobalPosition;
-            actor.UpdateAnimatedSprite("run");
         }
         var distance = actor.GlobalPosition.DistanceTo(_LastPosition.Value);
         if (distance <= 0.001f)
@@ -107,7 +106,6 @@ public class EnemyPatrolBehavior<A> : IBehavior<A> where A : EnemyActorBase
                 _StuckTime = 0;
                 _TryCount += 1;
                 GD.Print("执行巡逻时，被卡住...");
-                actor.UpdateAnimatedSprite("idle");
                 if (_TryCount > 3)
                 {
                     _StuckTime = 0;
@@ -122,7 +120,6 @@ public class EnemyPatrolBehavior<A> : IBehavior<A> where A : EnemyActorBase
             // 正常移动，重置卡住状态
             _StuckTime = 0;
             _TryCount = 0;
-            actor.UpdateAnimatedSprite("run");
         }
         // 超过重试次数，巡逻失败
         if (_TryCount >= 3)

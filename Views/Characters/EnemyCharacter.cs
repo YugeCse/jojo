@@ -9,15 +9,49 @@ using Views.Characters;
 /// </summary>
 public partial class EnemyCharacter : EnemyCharacterBody2D
 {
-    EnemyDefaultAgent<EnemyCharacter> Agent;
+
+    /// <summary>
+    /// 在屏幕上是否可见的检测节点
+    /// </summary>
+    [Export]
+    public VisibleOnScreenNotifier2D VisibleOnScreenNotifier;
+
+    /// <summary>
+    /// 敌人代理对象
+    /// </summary>
+    public EnemyDefaultAgent<EnemyCharacter> Agent;
 
     public override void _Ready()
     {
         base._Ready();
         if (Speed <= 0) Speed = 80.0;
-        if (Gravity <= 0) Gravity = -98.0;
+        if (Gravity <= 0) Gravity = 98.0;
         SetProcessInput(true);
         Agent = new EnemyDefaultAgent<EnemyCharacter>(this);
+        VisibleOnScreenNotifier.ScreenEntered += OnEnterScreenVisibleRect;
+        VisibleOnScreenNotifier.ScreenExited += OnExitScreenVisibleRect;
+    }
+
+    /// <summary>
+    /// 进入屏幕可见区域
+    /// </summary>
+    private void OnEnterScreenVisibleRect()
+    {
+        SetProcess(true);
+        SetPhysicsProcess(true);
+        BodyCollisionShape?.Disabled = false;
+        PerceptionAreaShape?.Disabled = false;
+    }
+
+    /// <summary>
+    /// 离开屏幕可见区域
+    /// </summary>
+    private void OnExitScreenVisibleRect()
+    {
+        SetProcess(false);
+        SetPhysicsProcess(false);
+        BodyCollisionShape?.Disabled = true;
+        PerceptionAreaShape?.Disabled = true;
     }
 
     public override void _PhysicsProcess(double delta)
@@ -26,7 +60,7 @@ public partial class EnemyCharacter : EnemyCharacterBody2D
         base._PhysicsProcess(delta);
         Agent?.Update(delta);
         Velocity = new Vector2(Velocity.X,
-            !IsOnFloor() ? (float)Gravity * -1f : Velocity.Y);
+            !IsOnFloor() ? Velocity.Y + (float)Gravity * (float)delta : Velocity.Y);
         UpdateAnimatedSprite(); //更新动画精灵
         MoveAndSlide();
     }
