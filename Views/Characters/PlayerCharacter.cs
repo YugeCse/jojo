@@ -1,6 +1,7 @@
 using System;
 using Godot;
 using Jojo.Agents.Base;
+using Utilities;
 
 /// <summary>
 /// 玩家对象
@@ -48,6 +49,11 @@ public partial class PlayerCharacter : CharacterBody2D, IActor
     /// </summary>
     private int _jumpCount;
 
+    /// <summary>
+    /// 朝向信息
+    /// </summary>
+    private Vector2 _facingDir = Vector2.Right;
+
     public override void _Ready()
     {
         base._Ready();
@@ -75,6 +81,12 @@ public partial class PlayerCharacter : CharacterBody2D, IActor
         // 水平移动
         Velocity = new Vector2(inputDir.X * (float)Speed, Velocity.Y);
         MoveAndSlide();
+        var dir4Vector = inputDir.To4DirectionVector2();
+        if (dir4Vector == Vector2.Left ||
+            dir4Vector == Vector2.Right)
+        {
+            _facingDir = dir4Vector;
+        }
         UpdateAnimatedSprite(); //更新精灵动画
     }
 
@@ -107,7 +119,7 @@ public partial class PlayerCharacter : CharacterBody2D, IActor
                 AnimatedSprite.Play();
             }
         }
-        AnimatedSprite.FlipH = Velocity.X < 0;
+        AnimatedSprite.FlipH = _facingDir == Vector2.Left;
     }
 
 }
