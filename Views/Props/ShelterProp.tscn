@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://i4y0bdbh8ypq"]
+
+[ext_resource type="Script" uid="uid://cof6xmowtauw" path="res://Views/Props/PropArea2D.cs" id="1_gphuj"]
+[ext_resource type="Texture2D" uid="uid://cfjq320ycegx8" path="res://Assets/Textures/props/shelter.png" id="2_3detd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gphuj"]
+
+[node name="ShelterProp" type="Area2D" unique_id=1607775948 node_paths=PackedStringArray("Sprite", "CollisionShape")]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_gphuj")
+Sprite = NodePath("Sprite2D")
+CollisionShape = NodePath("CollisionShape2D")
+PropType = 6
+metadata/_custom_type_script = "uid://cof6xmowtauw"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1546658054]
+texture = ExtResource("2_3detd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2064502878]
+shape = SubResource("RectangleShape2D_gphuj")

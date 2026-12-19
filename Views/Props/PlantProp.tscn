@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://i580m5rpcc72"]
+
+[ext_resource type="Script" uid="uid://cof6xmowtauw" path="res://Views/Props/PropArea2D.cs" id="1_v86ao"]
+[ext_resource type="Texture2D" uid="uid://cauunivywn7mi" path="res://Assets/Textures/props/plant.png" id="2_mhxnu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eppnc"]
+size = Vector2(16, 12)
+
+[node name="PlantProp" type="Area2D" unique_id=1249777979 node_paths=PackedStringArray("Sprite", "CollisionShape")]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_v86ao")
+Sprite = NodePath("Sprite2D")
+CollisionShape = NodePath("CollisionShape2D")
+PropType = 1
+metadata/_custom_type_script = "uid://cof6xmowtauw"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1782216786]
+texture = ExtResource("2_mhxnu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2080554052]
+shape = SubResource("RectangleShape2D_eppnc")

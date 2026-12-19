@@ -381,6 +381,8 @@ animations = [{
 size = Vector2(13, 18)
 
 [node name="PlayerCharacter" type="CharacterBody2D" unique_id=734457267 node_paths=PackedStringArray("AnimatedSprite", "BodyCollisionShape")]
+collision_layer = 2
+collision_mask = 9
 script = ExtResource("1_8kktr")
 AnimatedSprite = NodePath("AnimatedSprite2D")
 BodyCollisionShape = NodePath("BodyCollisionShape2D")
@@ -388,7 +390,7 @@ Gravity = 130.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=728163290]
 sprite_frames = SubResource("SpriteFrames_8kktr")
-animation = &"run"
+animation = &"jump"
 autoplay = "idle"
 
 [node name="BodyCollisionShape2D" type="CollisionShape2D" parent="." unique_id=1119245448]

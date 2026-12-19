@@ -22,7 +22,7 @@ public class EnemyNoneBehavior<A> : IBehavior<A> where A : EnemyActorBase
         actor.Velocity = Vector2.Zero;
         _Random.Randomize();
         _RestTime = _Random.RandfRange(0.5f, 2f);
-        GD.Print("开始执行: EnemyNoneBehavior");
+        // GD.Print("开始执行: EnemyNoneBehavior");
     }
 
     public BehaviorResult Execute(A Actor, double delta)
@@ -37,7 +37,7 @@ public class EnemyNoneBehavior<A> : IBehavior<A> where A : EnemyActorBase
     {
         _RestTime = 0;
         actor.Velocity = Vector2.Zero;
-        GD.Print("执行完成: EnemyNoneBehavior");
+        // GD.Print("执行完成: EnemyNoneBehavior");
     }
 }
 
@@ -82,7 +82,7 @@ public class EnemyPatrolBehavior<A> : IBehavior<A> where A : EnemyActorBase
         actor.Velocity = Vector2.Zero;
         _Random.Randomize();
         SelectNextPosition(actor); //选择下一个点位
-        GD.Print("执行巡逻行为...");
+        // GD.Print("执行巡逻行为...");
     }
 
     public BehaviorResult Execute(A actor, double delta)
@@ -105,7 +105,7 @@ public class EnemyPatrolBehavior<A> : IBehavior<A> where A : EnemyActorBase
             {
                 _StuckTime = 0;
                 _TryCount += 1;
-                GD.Print("执行巡逻时，被卡住...");
+                // GD.Print("执行巡逻时，被卡住...");
                 if (_TryCount > 3)
                 {
                     _StuckTime = 0;
@@ -124,7 +124,7 @@ public class EnemyPatrolBehavior<A> : IBehavior<A> where A : EnemyActorBase
         // 超过重试次数，巡逻失败
         if (_TryCount >= 3)
         {
-            GD.Print("执行巡逻时，被卡住...多次尝试失败");
+            // GD.Print("执行巡逻时，被卡住...多次尝试失败");
             actor.UpdateAnimatedSprite("idle");
             return BehaviorResult.Failed("尝试多次，无法继续巡逻");
         }
@@ -142,7 +142,7 @@ public class EnemyPatrolBehavior<A> : IBehavior<A> where A : EnemyActorBase
         _StuckTime = 0;
         _LastPosition = null;
         actor.Velocity = Vector2.Zero;
-        GD.Print("执行巡逻行为完成");
+        // GD.Print("执行巡逻行为完成");
     }
 
     /// <summary>
@@ -152,9 +152,9 @@ public class EnemyPatrolBehavior<A> : IBehavior<A> where A : EnemyActorBase
     {
         var radius = (float)actor.PatrolRadius;
         _NextPosition = new Vector2(
-            actor.PatrolPostion.X +
+            actor.PatrolPosition.X +
                 _Random.RandfRange(-radius, radius),
-            actor.PatrolPostion.Y);
+            actor.PatrolPosition.Y);
     }
 
 }

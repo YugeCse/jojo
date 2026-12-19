@@ -54,40 +54,38 @@ public partial class PlayerCharacter : CharacterBody2D, IActor
     /// </summary>
     private Vector2 _facingDir = Vector2.Right;
 
-    public override void _Ready()
-    {
-        base._Ready();
-    }
-
     public override void _PhysicsProcess(double delta)
     {
         base._PhysicsProcess(delta);
-        var inputDir = Input.GetVector("ui_left", "ui_right", "ui_up", "ui_down");
+        var inputDir = Input.GetVector(
+            "ui_left", "ui_right", "ui_up", "ui_down");
         bool jumpJustPressed = Input.IsActionJustPressed("ui_jump");
         bool onFloor = IsOnFloor();
-        // 落地重置跳跃次数
-        if (onFloor) _jumpCount = 0;
-        // 跳跃判定
-        if (jumpJustPressed && _jumpCount < MaxJumpCount)
+        if (onFloor) _jumpCount = 0; // 落地重置跳跃次数
+        if (jumpJustPressed && _jumpCount < MaxJumpCount) // 跳跃判定
         {
             _jumpCount++;
             Velocity = new Vector2(Velocity.X, -JumpForce);
         }
-        // 重力
         if (!onFloor)
-        {
             Velocity += new Vector2(0, (float)Gravity * (float)delta);
-        }
-        // 水平移动
+        adjustFacingDir(input: inputDir); //调整面朝方向
         Velocity = new Vector2(inputDir.X * (float)Speed, Velocity.Y);
-        MoveAndSlide();
-        var dir4Vector = inputDir.To4DirectionVector2();
-        if (dir4Vector == Vector2.Left ||
-            dir4Vector == Vector2.Right)
-        {
-            _facingDir = dir4Vector;
-        }
         UpdateAnimatedSprite(); //更新精灵动画
+        MoveAndSlide();
+    }
+
+    /// <summary>
+    /// 调整面朝方向
+    /// </summary>
+    /// <param name="input">输入的方向</param>
+    public void adjustFacingDir(Vector2 input)
+    {
+        var output = input.To4DirectionVector2();
+        if (output == Vector2.Left || output == Vector2.Right)
+        {
+            _facingDir = output;
+        }
     }
 
     /// <summary>

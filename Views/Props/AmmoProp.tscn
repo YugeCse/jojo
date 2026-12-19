@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bme13stkmyqy1"]
+
+[ext_resource type="Script" uid="uid://df0alljruw8pu" path="res://Views/Props/AmmoProp.cs" id="1_piftt"]
+[ext_resource type="Texture2D" uid="uid://cv2tstuenh3cb" path="res://Assets/Textures/props/ammo.png" id="2_mm40d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s0det"]
+size = Vector2(16, 14)
+
+[node name="AmmoProp" type="Area2D" unique_id=2067440064]
+collision_layer = 8
+collision_mask = 2
+input_pickable = false
+script = ExtResource("1_piftt")
+metadata/_custom_type_script = "uid://cb474txj0x7vn"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1858068905]
+texture = ExtResource("2_mm40d")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2065429335]
+shape = SubResource("RectangleShape2D_s0det")

@@ -23,7 +23,7 @@ public interface EnemyActorBase : IActor
     /// <summary>
     /// 巡逻点位
     /// </summary>
-    public Vector2 PatrolPostion { get; set; }
+    public Vector2 PatrolPosition { get; set; }
 
     /// <summary>
     /// 巡逻半径
@@ -63,7 +63,7 @@ public interface EnemyActorBase : IActor
     /// <summary>
     /// 攻击半径
     /// </summary>
-    public double AttackRaidus { get; set; }
+    public double AttackRadius { get; set; }
 
     /// <summary>
     /// 主体碰撞区形状

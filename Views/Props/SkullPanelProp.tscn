@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://btw1icd3e4ooo"]
+
+[ext_resource type="Script" uid="uid://cof6xmowtauw" path="res://Views/Props/PropArea2D.cs" id="1_7exax"]
+[ext_resource type="Texture2D" uid="uid://wfwrnmr4mf4u" path="res://Assets/Textures/props/skullpanel.png" id="2_28ipc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_trhth"]
+size = Vector2(6, 16)
+
+[node name="SkullPanelProp" type="Area2D" unique_id=1036818633 node_paths=PackedStringArray("Sprite", "CollisionShape")]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1_7exax")
+Sprite = NodePath("Sprite2D")
+CollisionShape = NodePath("CollisionShape2D")
+PropType = 7
+metadata/_custom_type_script = "uid://cof6xmowtauw"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1138194459]
+texture = ExtResource("2_28ipc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1025543488]
+shape = SubResource("RectangleShape2D_trhth")
