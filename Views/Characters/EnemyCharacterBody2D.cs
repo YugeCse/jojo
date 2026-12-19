@@ -44,7 +44,7 @@ public partial class EnemyCharacterBody2D : CharacterBody2D, EnemyActorBase
     public double AttackRadius { get; set; } = 120;
 
     [Export]
-    public double Speed { get; set; } = 80;
+    public double Speed { get; set; } = 50;
 
     [Export]
     public double Gravity { get; set; }

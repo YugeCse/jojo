@@ -258,9 +258,9 @@ ui_shoot={
 "meta_pressed": false,
 "pressed": false,
 "keycode": 0,
-"physical_keycode": 74,
+"physical_keycode": 75,
 "key_label": 0,
-"unicode": 106,
+"unicode": 107,
 "location": 0,
 "echo": false,
 "script": null

@@ -1,0 +1,46 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bsiuakltcjiau"]
+
+[ext_resource type="Texture2D" uid="uid://chivhhu31xugi" path="res://Assets/Textures/fx/bullet_impact.png" id="1_enya5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_spqcq"]
+atlas = ExtResource("1_enya5")
+region = Rect2(0, 0, 20, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xo5kh"]
+atlas = ExtResource("1_enya5")
+region = Rect2(20, 0, 20, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_au3lq"]
+atlas = ExtResource("1_enya5")
+region = Rect2(40, 0, 20, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sp58j"]
+atlas = ExtResource("1_enya5")
+region = Rect2(60, 0, 20, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p6mtl"]
+atlas = ExtResource("1_enya5")
+region = Rect2(80, 0, 20, 20)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 0.25,
+"texture": SubResource("AtlasTexture_spqcq")
+}, {
+"duration": 0.25,
+"texture": SubResource("AtlasTexture_xo5kh")
+}, {
+"duration": 0.25,
+"texture": SubResource("AtlasTexture_au3lq")
+}, {
+"duration": 0.25,
+"texture": SubResource("AtlasTexture_sp58j")
+}, {
+"duration": 0.25,
+"texture": SubResource("AtlasTexture_p6mtl")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
