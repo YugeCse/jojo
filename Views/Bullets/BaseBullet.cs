@@ -67,6 +67,7 @@ public partial class BaseBullet : Area2D
     public override void _Ready()
     {
         base._Ready();
+        #region 设置碰撞层信息
         SetCollisionLayerValue(
             GlobalCollisionLayer.FLOOR, false);
         SetCollisionLayerValue(
@@ -77,6 +78,7 @@ public partial class BaseBullet : Area2D
             BulletOwner == BulletOwner.Player ?
             GlobalCollisionLayer.ENEMY :
             GlobalCollisionLayer.PLAYER, true);
+        #endregion
         BodyEntered += OnBodyEntered; //处理Body和子弹发生碰撞的逻辑
         #region 添加子弹的碰撞形状对象
         CollisionShape = new CollisionShape2D
@@ -110,10 +112,11 @@ public partial class BaseBullet : Area2D
             GD.Print("敌人子弹与玩家发生碰撞💥");
             ShowBulletImpactEffect(); //显示子弹撞击效果
         }
-        else if (node is EnemyCharacter && BulletOwner == BulletOwner.Player)
+        else if (node is EnemyCharacter enemyNode && BulletOwner == BulletOwner.Player)
         {
             GD.Print("玩家子弹与敌人发生碰撞💥");
             ShowBulletImpactEffect(); //显示子弹撞击效果
+            enemyNode.ShowDeadEffect(); //显示死亡效果
         }
     }
 
@@ -137,7 +140,10 @@ public partial class BaseBullet : Area2D
         var rootNode = GetTree().Root;
         var targetPosition = GlobalPosition;
         Velocity = Vector2.Zero;
-        QueueFree();
+        Monitoring = false;
+        Monitorable = false;
+        CollisionShape?.SetDeferred("Disabled", true);
+        QueueFree(); //下帧从节点中删除
         var animatedSprite = new AnimatedSprite2D
         {
             GlobalPosition = targetPosition,

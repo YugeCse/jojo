@@ -21,6 +21,11 @@ public partial class EnemyCharacter : EnemyCharacterBody2D
 	/// </summary>
 	public EnemyDefaultAgent<EnemyCharacter> Agent;
 
+	/// <summary>
+	/// 是否已经死亡
+	/// </summary>
+	public bool IsDead { get; set; } = false;
+
 	public override void _Ready()
 	{
 		base._Ready();
@@ -56,8 +61,8 @@ public partial class EnemyCharacter : EnemyCharacterBody2D
 
 	public override void _PhysicsProcess(double delta)
 	{
-		if (IsDamage()) return;
 		base._PhysicsProcess(delta);
+		if (IsDead || IsDamage()) return;
 		Agent?.Update(delta);
 		Velocity = new Vector2(Velocity.X,
 			!IsOnFloor() ? Velocity.Y + (float)Gravity * (float)delta : Velocity.Y);
@@ -114,6 +119,20 @@ public partial class EnemyCharacter : EnemyCharacterBody2D
 			return true;
 		}
 		return false;
+	}
+
+	/// <summary>
+	/// 显示死亡效果
+	/// </summary>
+	public void ShowDeadEffect()
+	{
+		if (Agent != null) Agent = null;
+		Velocity = Vector2.Zero; //清空速度
+		PerceptionArea?.Monitoring = false;
+		PerceptionArea?.Monitorable = false;
+		BodyCollisionShape?.SetDeferred("Disabled", false);
+		AnimatedSprite.AnimationFinished += QueueFree;
+		AnimatedSprite.PlayAnimation("dead"); //播放死亡动画
 	}
 
 }

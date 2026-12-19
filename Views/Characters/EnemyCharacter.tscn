@@ -151,43 +151,43 @@ animations = [{
 "speed": 5.0
 }, {
 "frames": [{
-"duration": 1.0,
+"duration": 0.35,
 "texture": SubResource("AtlasTexture_2mrtu")
 }, {
-"duration": 1.0,
+"duration": 0.35,
 "texture": SubResource("AtlasTexture_k2dvs")
 }, {
-"duration": 1.0,
+"duration": 0.35,
 "texture": SubResource("AtlasTexture_ivjr0")
 }, {
-"duration": 1.0,
+"duration": 0.35,
 "texture": SubResource("AtlasTexture_gjujt")
 }, {
-"duration": 1.0,
+"duration": 0.35,
 "texture": SubResource("AtlasTexture_xs2hq")
 }, {
-"duration": 1.0,
+"duration": 0.35,
 "texture": SubResource("AtlasTexture_vy1ro")
 }, {
-"duration": 1.0,
+"duration": 0.35,
 "texture": SubResource("AtlasTexture_u18r8")
 }, {
-"duration": 1.0,
+"duration": 0.35,
 "texture": SubResource("AtlasTexture_mvwqm")
 }, {
-"duration": 1.0,
+"duration": 0.35,
 "texture": SubResource("AtlasTexture_lrkwg")
 }, {
-"duration": 1.0,
+"duration": 0.35,
 "texture": SubResource("AtlasTexture_0cux4")
 }, {
-"duration": 1.0,
+"duration": 0.35,
 "texture": SubResource("AtlasTexture_e5snt")
 }, {
-"duration": 1.0,
+"duration": 0.35,
 "texture": SubResource("AtlasTexture_au8lt")
 }],
-"loop": 2,
+"loop": 0,
 "name": &"dead",
 "speed": 5.0
 }, {
@@ -277,7 +277,7 @@ metadata/_custom_type_script = "uid://cmdyvuoxovsk6"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1654121584]
 sprite_frames = SubResource("SpriteFrames_f8wst")
-animation = &"run"
+animation = &"dead"
 autoplay = "idle"
 
 [node name="BodyCollisionShape2D" type="CollisionShape2D" parent="." unique_id=2017662041]
