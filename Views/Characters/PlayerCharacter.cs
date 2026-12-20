@@ -114,14 +114,13 @@ public partial class PlayerCharacter : CharacterBody2D, IActor
             Velocity = new Vector2(inputDir.X * (float)Speed, Velocity.Y);
         }
         MoveAndSlide();
-        UpdateAnimatedSprite(input: inputDir); //更新精灵动画
-        if (_isShootingPressed) Shoot(); //发起射击
+        UpdateSpriteState(input: inputDir); //更新精灵状态
     }
 
     /// <summary>
-    /// 更新精灵动画
+    /// 更新精灵状态
     /// </summary>
-    public void UpdateAnimatedSprite(Vector2 input)
+    public void UpdateSpriteState(Vector2 input)
     {
         var shootDir = Vector2.Zero;
         var newInputFacingDir = _facingDir;
@@ -155,7 +154,8 @@ public partial class PlayerCharacter : CharacterBody2D, IActor
                 newInputFacingDir = Vector2.Left;
                 PlayerState = PlayerCharacterState.StandDiagDown;
             }
-            else if (inputAngle >= 7 * MathF.PI / 8 && inputAngle < MathF.PI) //左
+            else if ((inputAngle >= 7 * MathF.PI / 8 && inputAngle < MathF.PI) ||
+                (inputAngle >= -MathF.PI && inputAngle < -7 * MathF.PI / 8)) //左
             {
                 shootDir = Vector2.Left;
                 newInputFacingDir = Vector2.Left;
@@ -218,6 +218,7 @@ public partial class PlayerCharacter : CharacterBody2D, IActor
             _shootDir = shootDir;
         _facingDir = newInputFacingDir;
         AnimatedSprite.FlipH = newInputFacingDir == Vector2.Left; //更新精灵的朝向问题
+        if (_isShootingPressed) Shoot(); //发起射击
     }
 
     /// <summary>
