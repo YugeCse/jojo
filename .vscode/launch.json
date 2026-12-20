@@ -10,7 +10,6 @@
             "request": "launch",
             "program": "/Applications/Godot.app/Contents/MacOS/Godot",
             "cwd": "${workspaceFolder}",
-            "stopAtEntry": false,
             "preLaunchTask": "build",
             "args": [
                 "--path",

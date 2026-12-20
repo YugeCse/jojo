@@ -107,16 +107,18 @@ public partial class BaseBullet : Area2D
     /// <param name="node"></param>
     public virtual void OnBodyEntered(Node2D node)
     {
-        if (node is PlayerCharacter && BulletOwner == BulletOwner.Enemy)
+        if (node is PlayerCharacter &&
+            BulletOwner == BulletOwner.Enemy)
         {
             GD.Print("敌人子弹与玩家发生碰撞💥");
             ShowBulletImpactEffect(); //显示子弹撞击效果
         }
-        else if (node is EnemyCharacter enemyNode && BulletOwner == BulletOwner.Player)
+        else if (node is EnemyCharacter enemyNode &&
+                 BulletOwner == BulletOwner.Player)
         {
             GD.Print("玩家子弹与敌人发生碰撞💥");
+            enemyNode.Hurt(10); //显示死亡效果
             ShowBulletImpactEffect(); //显示子弹撞击效果
-            enemyNode.ShowDeadEffect(); //显示死亡效果
         }
     }
 
@@ -140,8 +142,8 @@ public partial class BaseBullet : Area2D
         var rootNode = GetTree().Root;
         var targetPosition = GlobalPosition;
         Velocity = Vector2.Zero;
-        Monitoring = false;
-        Monitorable = false;
+        SetDeferred("monitoring", false);
+        SetDeferred("monitorable", false);
         CollisionShape?.SetDeferred("Disabled", true);
         QueueFree(); //下帧从节点中删除
         var animatedSprite = new AnimatedSprite2D
