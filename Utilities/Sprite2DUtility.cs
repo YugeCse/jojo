@@ -5,7 +5,7 @@ namespace Utilities;
 /// <summary>
 /// 
 /// </summary>
-public static class AnimatedSpriteUtility
+public static class AnimatedSprite2DUtility
 {
 
     /// <summary>
@@ -13,17 +13,14 @@ public static class AnimatedSpriteUtility
     /// </summary>
     /// <param name="animatedSprite"></param>
     /// <param name="animName"></param>
-    public static void PlayAnimation(this AnimatedSprite2D animatedSprite, string animName)
+    public static void PlayAnimation(
+        this AnimatedSprite2D animatedSprite,
+        string animName)
     {
         if (animatedSprite.Animation != animName)
         {
             animatedSprite.Animation = animName;
             animatedSprite.Play();
-        }
-        else if (!animatedSprite.IsPlaying())
-        {
-            animatedSprite.Play();
-
         }
     }
 

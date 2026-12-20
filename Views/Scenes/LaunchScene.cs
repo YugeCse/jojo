@@ -45,6 +45,13 @@ public partial class LaunchScene : Control
 
     public override void _PhysicsProcess(double delta)
     {
+        var isAcceptPressed = Input.IsActionJustPressed("ui_accept");
+        if (isAcceptPressed && !isClickEnterGame)
+        {
+            isClickEnterGame = true;
+            GotoMainScene(); //跳转到主场景
+            return;
+        }
         timerMsc += delta;
         if (timerMsc >= 1.0 / animateFps)
         {
@@ -64,7 +71,7 @@ public partial class LaunchScene : Control
             (@event is InputEventScreenTouch touch && touch.Pressed)))
         {
             isClickEnterGame = true;
-            GotoMainScene();
+            GotoMainScene(); //跳转到主场景
             GD.Print($"touch the screen");
         }
     }

@@ -553,6 +553,14 @@ region = Rect2(0, 0, 26, 22)
 atlas = ExtResource("8_o7xoi")
 region = Rect2(26, 0, 26, 22)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_huu61"]
+atlas = ExtResource("18_2cnmk")
+region = Rect2(0, 0, 26, 22)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3jfbd"]
+atlas = ExtResource("18_2cnmk")
+region = Rect2(26, 0, 26, 22)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_hicso"]
 atlas = ExtResource("15_vf2j0")
 region = Rect2(0, 0, 26, 22)
@@ -602,7 +610,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_y23rv")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"crouch",
 "speed": 5.0
 }, {
@@ -613,7 +621,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_vy7b7")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"crouch_ng",
 "speed": 5.0
 }, {
@@ -646,7 +654,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_s7okm")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"dead",
 "speed": 5.0
 }, {
@@ -657,7 +665,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_kw6jg")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"dead_soul",
 "speed": 5.0
 }, {
@@ -692,7 +700,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_0mdwj")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"defeated",
 "speed": 5.0
 }, {
@@ -727,7 +735,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_oh6f6")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"defeated_ng",
 "speed": 5.0
 }, {
@@ -967,7 +975,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_5sqdk")
 }],
 "loop": 1,
-"name": &"run_ng_diag_aimdowndiag",
+"name": &"run_ng_diag_aim_down_diag",
 "speed": 5.0
 }, {
 "frames": [{
@@ -1112,6 +1120,17 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_huu61")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3jfbd")
+}],
+"loop": 1,
+"name": &"stand_shooting_down_diag",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_hicso")
 }, {
 "duration": 1.0,
@@ -1179,7 +1198,7 @@ Gravity = 130.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=728163290]
 sprite_frames = SubResource("SpriteFrames_8kktr")
-animation = &"crouch_shoot"
+animation = &"run_shoot"
 autoplay = "idle"
 
 [node name="BodyCollisionShape2D" type="CollisionShape2D" parent="." unique_id=1119245448]

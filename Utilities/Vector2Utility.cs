@@ -14,7 +14,7 @@ public static class Vector2Utility
     /// </summary>
     /// <param name="vector"></param>
     /// <returns>对应四向的Vector2</returns>
-    public static Vector2 To4DirectionVector2(this Vector2 vector)
+    public static Vector2 To4DirVector2(this Vector2 vector)
     {
         var dir = vector;
         if (!dir.IsNormalized())
