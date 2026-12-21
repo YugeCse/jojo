@@ -263,7 +263,7 @@ size = Vector2(11, 18)
 [sub_resource type="CircleShape2D" id="CircleShape2D_gchem"]
 radius = 29.017237
 
-[node name="EnemyCharacter" type="CharacterBody2D" unique_id=1825914784 node_paths=PackedStringArray("VisibleOnScreenNotifier", "AnimatedSprite", "BodyCollisionShape", "NavigationAgent", "PerceptionAreaShape")]
+[node name="EnemyCharacter" type="CharacterBody2D" unique_id=1825914784 node_paths=PackedStringArray("VisibleOnScreenNotifier", "AnimatedSprite", "BodyCollisionShape", "NavigationAgent", "PerceptionAreaShape") groups=["Enemy"]]
 collision_layer = 4
 collision_mask = 17
 script = ExtResource("1_cbow4")
