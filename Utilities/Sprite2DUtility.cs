@@ -15,13 +15,16 @@ public static class AnimatedSprite2DUtility
     /// <param name="animName"></param>
     public static void PlayAnimation(
         this AnimatedSprite2D animatedSprite,
-        string animName)
+        string animName,
+        bool repeat = false)
     {
+        var needPlayAnim = repeat;
         if (animatedSprite.Animation != animName)
         {
+            needPlayAnim = true;
             animatedSprite.Animation = animName;
-            animatedSprite.Play();
         }
+        if (needPlayAnim) animatedSprite.Play();
     }
 
 }

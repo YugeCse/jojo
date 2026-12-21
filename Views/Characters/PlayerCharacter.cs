@@ -89,14 +89,15 @@ public partial class PlayerCharacter : CharacterBody2D, IActor
             "ui_left", "ui_right", "ui_up", "ui_down");
         var isActionDownPressed = Input.IsActionPressed("ui_down");
         if (!isActionDownPressed) _isCrouching = false;
-        if (isActionDownPressed &&
+        if (onFloor &&
+            isActionDownPressed &&
             !_isCrouching &&
             PlayerState != PlayerCharacterState.Jump)
         {
             _isCrouching = true;
             PlayerState = PlayerCharacterState.Crouch;
         }
-        _isActionDownPressed = isActionDownPressed;
+        _isActionDownPressed = onFloor && isActionDownPressed;
         _isShootingPressed = Input.IsActionJustPressed("ui_shoot");
         bool jumpJustPressed = Input.IsActionJustPressed("ui_jump");
         if (onFloor) _jumpCount = 0; // 落地重置跳跃次数
@@ -146,7 +147,10 @@ public partial class PlayerCharacter : CharacterBody2D, IActor
             }
             else if (inputAngle >= 3 * MathF.PI / 8 && inputAngle < 5 * MathF.PI / 8) //下
             {
-                PlayerState = PlayerCharacterState.Crouch;
+                if (IsOnFloor())
+                {
+                    PlayerState = PlayerCharacterState.Crouch;
+                }
             }
             else if (inputAngle >= 5 * MathF.PI / 8 && inputAngle < 7 * MathF.PI / 8) //左下
             {
@@ -182,42 +186,46 @@ public partial class PlayerCharacter : CharacterBody2D, IActor
         switch (PlayerState)
         {
             case PlayerCharacterState.Run:
-                if (!_isShootingPressed)
-                    AnimatedSprite.PlayAnimation("run");
-                else AnimatedSprite.PlayAnimation("run_shoot");
+                AnimatedSprite.PlayAnimation(
+                    !_isShootingPressed ? "run" : "run_shoot");
                 break;
             case PlayerCharacterState.Jump:
-                AnimatedSprite.PlayAnimation("jump");
+                AnimatedSprite.PlayAnimation("jump", repeat: true);
                 break;
             case PlayerCharacterState.Crouch:
                 AnimatedSprite.PlayAnimation("crouch_shoot");
                 break;
             case PlayerCharacterState.StandLookUp:
-                if (!_isShootingPressed)
-                    AnimatedSprite.PlayAnimation("stand_looking_up");
-                else AnimatedSprite.PlayAnimation("stand_shooting_up");
+                AnimatedSprite.PlayAnimation(
+                    !_isShootingPressed ?
+                    "stand_looking_up" :
+                    "stand_shooting_up");
                 break;
             case PlayerCharacterState.StandDiagUp:
-                if (!_isShootingPressed)
-                    AnimatedSprite.PlayAnimation("stand_looking_up_diag");
-                else AnimatedSprite.PlayAnimation("stand_shooting_up_diag");
+                AnimatedSprite.PlayAnimation(
+                    !_isShootingPressed ?
+                    "stand_looking_up_diag" :
+                    (MathF.Abs(input.X) > 0.001f ?
+                        "run_shoot_up_diag" : "stand_shooting_up_diag"));
                 break;
             case PlayerCharacterState.StandDiagDown:
-                if (!_isShootingPressed)
-                    AnimatedSprite.PlayAnimation("stand_looking_down_diag");
-                else AnimatedSprite.PlayAnimation("stand_shooting_down_diag");
+                AnimatedSprite.PlayAnimation(
+                    !_isShootingPressed ?
+                    "stand_looking_down_diag" :
+                    "stand_shooting_down_diag");
                 break;
             case PlayerCharacterState.Idle:
             default:
-                if (!_isShootingPressed)
-                    AnimatedSprite.PlayAnimation("idle");
-                else AnimatedSprite.PlayAnimation("stand_shooting");
+                AnimatedSprite.PlayAnimation(
+                    !_isShootingPressed ? "idle" : "stand_shooting");
                 break;
         }
         if (shootDir != Vector2.Zero)
             _shootDir = shootDir;
         _facingDir = newInputFacingDir;
-        AnimatedSprite.FlipH = newInputFacingDir == Vector2.Left; //更新精灵的朝向问题
+        var isFlipH =
+            newInputFacingDir == Vector2.Left;
+        AnimatedSprite.FlipH = isFlipH;//更新精灵的朝向问题
         if (_isShootingPressed) Shoot(); //发起射击
     }
 
@@ -226,9 +234,27 @@ public partial class PlayerCharacter : CharacterBody2D, IActor
     /// </summary>
     public void Shoot()
     {
-        var offset = new Vector2(_facingDir.X * 12f, 4.5f);
-        if (_isActionDownPressed)
-            offset += new Vector2(0, 6f);
+        var offset = Vector2.Zero;
+        if (_shootDir == Vector2.Up)
+        {
+            offset = new Vector2(Math.Sign(_facingDir.X) * 1f, -10f);
+        }
+        else if (_shootDir == Vector2.Left ||
+                 _shootDir == Vector2.Right)
+        {
+            offset = new Vector2(_facingDir.X * 12f, 4.5f);
+        }
+        else if (_shootDir == new Vector2(-1, -1) ||
+                 _shootDir == new Vector2(1, -1))
+        {
+            offset = new Vector2(_shootDir.X * 11.8f, _shootDir.Y * 11.5f);
+        }
+        else if (_shootDir == new Vector2(1, 1) ||
+                _shootDir == new Vector2(-1, 1))
+        {
+            offset = new Vector2(_shootDir.X * 11.8f, _shootDir.Y * 8f);
+        }
+        if (_isActionDownPressed) offset += new Vector2(0, 6f);
         var bullet = new BaseBullet
         {
             Radius = 1f,

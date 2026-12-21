@@ -86,11 +86,13 @@ public partial class EnemyCharacter : EnemyCharacterBody2D
     {
         base._Draw();
         if (IsDead) return; //不再绘制血条
-        var currentHP = _CurrentHP / HP * 30f;
+        var hpWidthPx = 20f;
+        var hpHeightPx = 2f;
+        var currentHP = _CurrentHP / HP * hpWidthPx;
         GD.Print($"CurrentHP = {currentHP}");
-        var hpPosition = Vector2.Zero + new Vector2(-15f, -16f);
-        DrawRect(new Rect2(hpPosition, new Vector2(currentHP, 3)), Colors.DarkRed);
-        DrawRect(new Rect2(hpPosition, new Vector2(30, 4)), Colors.Black, filled: false);
+        var hpPosition = Vector2.Zero + new Vector2(-hpWidthPx / 2f, -16f);
+        DrawRect(new Rect2(hpPosition, new Vector2(currentHP, hpHeightPx - 1)), Colors.DarkRed);
+        DrawRect(new Rect2(hpPosition, new Vector2(hpWidthPx, hpHeightPx)), Colors.Black, filled: false);
     }
 
     public override void UpdateFacingDirection(Vector2 direction)
