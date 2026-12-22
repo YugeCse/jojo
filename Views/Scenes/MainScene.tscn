@@ -642,6 +642,27 @@ PatrolRadius = 50.0
 [node name="EnemyTurretCharacter" parent="EnemyTurretContainer" unique_id=433014723 instance=ExtResource("17_khgeu")]
 position = Vector2(372, 92)
 
+[node name="EnemyTurretCharacter2" parent="EnemyTurretContainer" unique_id=1845899807 instance=ExtResource("17_khgeu")]
+position = Vector2(762, 116)
+
+[node name="EnemyTurretCharacter3" parent="EnemyTurretContainer" unique_id=1514189253 instance=ExtResource("17_khgeu")]
+position = Vector2(1239, 122)
+
+[node name="EnemyTurretCharacter4" parent="EnemyTurretContainer" unique_id=1915207710 instance=ExtResource("17_khgeu")]
+position = Vector2(1604, 115)
+
+[node name="EnemyTurretCharacter5" parent="EnemyTurretContainer" unique_id=79134049 instance=ExtResource("17_khgeu")]
+position = Vector2(1956, 173)
+
+[node name="EnemyTurretCharacter6" parent="EnemyTurretContainer" unique_id=1682262127 instance=ExtResource("17_khgeu")]
+position = Vector2(2387, 173)
+
+[node name="EnemyTurretCharacter7" parent="EnemyTurretContainer" unique_id=1999979539 instance=ExtResource("17_khgeu")]
+position = Vector2(2469, 173)
+
+[node name="EnemyTurretCharacter8" parent="EnemyTurretContainer" unique_id=932029868 instance=ExtResource("17_khgeu")]
+position = Vector2(924, 85)
+
 [node name="PlayerCharacter" parent="." unique_id=734457267 instance=ExtResource("14_miybg")]
 position = Vector2(10, 141)
 

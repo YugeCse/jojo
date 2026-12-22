@@ -141,14 +141,19 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_1vi1t"]
 radius = 200.0
 
-[node name="EnemyTurretCharacter" type="CharacterBody2D" unique_id=433014723 node_paths=PackedStringArray("AnimatedSprite", "BodyCollisionShape", "PerceptionArea", "PerceptionAreaShape") groups=["Enemy"]]
+[node name="EnemyTurretCharacter" type="CharacterBody2D" unique_id=433014723 node_paths=PackedStringArray("VisibleOnScreenNotifier", "AnimatedSprite", "BodyCollisionShape", "PerceptionArea", "PerceptionAreaShape") groups=["Enemy"]]
 collision_layer = 4
 collision_mask = 2
 script = ExtResource("1_87nqi")
+VisibleOnScreenNotifier = NodePath("VisibleOnScreenNotifier2D")
 AnimatedSprite = NodePath("AnimatedSprite2D")
 BodyCollisionShape = NodePath("CollisionShape2D")
 PerceptionArea = NodePath("PerceptionArea2D")
 PerceptionAreaShape = NodePath("PerceptionArea2D/CollisionShape2D")
+ChaseRadius = 0.0
+AttackRadius = 169.0
+Speed = 120.0
+PatrolRadius = 0.0
 metadata/_custom_type_script = "uid://cmdyvuoxovsk6"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1355531021]
@@ -165,3 +170,5 @@ collision_mask = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PerceptionArea2D" unique_id=2084133875]
 shape = SubResource("CircleShape2D_1vi1t")
 debug_color = Color(0.6999999, 0.6391909, 0.5761959, 0.42)
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1297827191]

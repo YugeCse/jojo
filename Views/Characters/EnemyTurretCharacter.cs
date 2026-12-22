@@ -13,6 +13,18 @@ public partial class EnemyTurretCharacter : EnemyCharacterBody2D
 {
 
     /// <summary>
+    /// 在屏幕上是否可见的通知组建
+    /// </summary>
+    [Export]
+    public VisibleOnScreenNotifier2D VisibleOnScreenNotifier;
+
+    /// <summary>
+    /// 射击冷却时间
+    /// </summary>
+    [Export]
+    public float CooldownTime = 0.8f;
+
+    /// <summary>
     /// 瞄准方向
     /// </summary>
     /// <value></value>
@@ -36,6 +48,10 @@ public partial class EnemyTurretCharacter : EnemyCharacterBody2D
         { EightDirection.RightDown, "right_down"},
     };
 
+    /// <summary>
+    /// 射击冷却时间记录变量
+    /// </summary>
+    private float shootTimeRecord = 0f;
 
     public override void _Ready()
     {
@@ -43,31 +59,46 @@ public partial class EnemyTurretCharacter : EnemyCharacterBody2D
         PerceptionTargets = []; //默认没有观测的对象
         PerceptionArea?.BodyEntered += OnBodyEnteredPerceptionArea;
         PerceptionArea?.BodyExited += OnBodyExitedPerceptionArea;
+        VisibleOnScreenNotifier?.ScreenEntered += OnScreenEntered;
+        VisibleOnScreenNotifier?.ScreenExited += OnScreenExited;
     }
 
     /// <summary>
     /// 有Body进入可视区域
     /// </summary>
     /// <param name="node"></param>
-    private void OnBodyEnteredPerceptionArea(Node2D node)
-    {
+    private void OnBodyEnteredPerceptionArea(Node2D node) =>
         PerceptionTargets.Add(node);
-    }
 
     /// <summary>
     /// 有Body退出可视区域
     /// </summary>
     /// <param name="node"></param>
-    private void OnBodyExitedPerceptionArea(Node2D node)
+    private void OnBodyExitedPerceptionArea(Node2D node) =>
+        PerceptionTargets.Remove(node);
+
+    /// <summary>
+    /// 进入屏幕可见区域
+    /// </summary>
+    private void OnScreenEntered()
     {
-        PerceptionTargets.Add(node);
+        SetProcess(true);
+        SetPhysicsProcess(true);
+    }
+
+    /// <summary>
+    /// 离开屏幕可见区域
+    /// </summary>
+    private void OnScreenExited()
+    {
+        SetProcess(false);
+        SetPhysicsProcess(false);
     }
 
     public override void _PhysicsProcess(double delta)
     {
         base._PhysicsProcess(delta);
-        UpdateSprite(); //更新精灵图片
-        Shoot();
+        UpdateSprite(delta: delta); //更新精灵图片
     }
 
     /// <summary>
@@ -94,11 +125,20 @@ public partial class EnemyTurretCharacter : EnemyCharacterBody2D
     /// <summary>
     /// 更新精灵图片
     /// </summary>
-    private void UpdateSprite()
+    private void UpdateSprite(double delta)
     {
+        shootTimeRecord -= (float)delta;
         var closedNode = GetClosedPerceptionTarget();
         if (closedNode != null)
         {
+            var dist =
+                closedNode.GlobalPosition.DistanceTo(GlobalPosition);
+            if (shootTimeRecord <= 0f && dist <= AttackRadius)
+            {
+                Shoot(); //发起射击
+                shootTimeRecord = CooldownTime;
+                return;
+            }
             var angle =
                 (closedNode.GlobalPosition - GlobalPosition).Angle();
             AimDir = angle.ToEightDirVector2();
@@ -113,10 +153,11 @@ public partial class EnemyTurretCharacter : EnemyCharacterBody2D
     {
         var shootDir = AimDir.ToVector2();
         var offset = shootDir * 13f;
+        var shootSpeed = Speed;
         var bullet = new BaseBullet
         {
             Radius = 1f,
-            Speed = 120f,
+            Speed = (float)shootSpeed,
             BulletOwner = BulletOwner.Enemy,
             Velocity = shootDir,
             GlobalPosition = GlobalPosition + offset,
