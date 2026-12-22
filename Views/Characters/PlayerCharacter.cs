@@ -133,54 +133,49 @@ public partial class PlayerCharacter : CharacterBody2D, IActor
         else
         {
             var inputAngle = input.Angle();
-            if (inputAngle >= -MathF.PI / 8 && inputAngle < MathF.PI / 8) //右边
+            switch (inputAngle) //右边
             {
-                shootDir = Vector2.Right;
-                newInputFacingDir = Vector2.Right;
-                PlayerState = PlayerCharacterState.Run;
-            }
-            else if (inputAngle >= MathF.PI / 8 && inputAngle < 3 * MathF.PI / 8) //右下
-            {
-                shootDir = new Vector2(1f, 1f);
-                newInputFacingDir = Vector2.Right;
-                PlayerState = PlayerCharacterState.StandDiagDown;
-            }
-            else if (inputAngle >= 3 * MathF.PI / 8 && inputAngle < 5 * MathF.PI / 8) //下
-            {
-                if (IsOnFloor())
-                {
-                    PlayerState = PlayerCharacterState.Crouch;
-                }
-            }
-            else if (inputAngle >= 5 * MathF.PI / 8 && inputAngle < 7 * MathF.PI / 8) //左下
-            {
-                shootDir = new Vector2(-1f, 1f);
-                newInputFacingDir = Vector2.Left;
-                PlayerState = PlayerCharacterState.StandDiagDown;
-            }
-            else if ((inputAngle >= 7 * MathF.PI / 8 && inputAngle < MathF.PI) ||
-                (inputAngle >= -MathF.PI && inputAngle < -7 * MathF.PI / 8)) //左
-            {
-                shootDir = Vector2.Left;
-                newInputFacingDir = Vector2.Left;
-                PlayerState = PlayerCharacterState.Run;
-            }
-            else if (inputAngle >= -7 * MathF.PI / 8 && inputAngle < -5 * MathF.PI / 8) //左上
-            {
-                shootDir = new Vector2(-1f, -1f);
-                newInputFacingDir = Vector2.Left;
-                PlayerState = PlayerCharacterState.StandDiagUp;
-            }
-            else if (inputAngle >= -5 * MathF.PI / 8 && inputAngle < -3 * MathF.PI / 8) //上
-            {
-                shootDir = new Vector2(0f, -1f);
-                PlayerState = PlayerCharacterState.StandLookUp;
-            }
-            else if (inputAngle >= -3 * MathF.PI / 8 && inputAngle < -MathF.PI / 8) //右上
-            {
-                shootDir = new Vector2(1f, -1f);
-                newInputFacingDir = Vector2.Right;
-                PlayerState = PlayerCharacterState.StandDiagUp;
+                case >= -MathF.PI / 8 and < MathF.PI / 8:
+                    shootDir = Vector2.Right;
+                    newInputFacingDir = Vector2.Right;
+                    PlayerState = PlayerCharacterState.Run;
+                    break;
+                case >= MathF.PI / 8 and < 3 * MathF.PI / 8:
+                    shootDir = new Vector2(1f, 1f);
+                    newInputFacingDir = Vector2.Right;
+                    PlayerState = PlayerCharacterState.StandDiagDown;
+                    break;
+                case >= 3 * MathF.PI / 8 and < 5 * MathF.PI / 8:
+                    if (IsOnFloor())
+                    {
+                        PlayerState = PlayerCharacterState.Crouch;
+                    }
+                    break;
+                case >= 5 * MathF.PI / 8 and < 7 * MathF.PI / 8:
+                    shootDir = new Vector2(-1f, 1f);
+                    newInputFacingDir = Vector2.Left;
+                    PlayerState = PlayerCharacterState.StandDiagDown;
+                    break;
+                case >= 7 * MathF.PI / 8 and < MathF.PI:
+                case >= -MathF.PI and < -7 * MathF.PI / 8:
+                    shootDir = Vector2.Left;
+                    newInputFacingDir = Vector2.Left;
+                    PlayerState = PlayerCharacterState.Run;
+                    break;
+                case >= -7 * MathF.PI / 8 and < -5 * MathF.PI / 8:
+                    shootDir = new Vector2(-1f, -1f);
+                    newInputFacingDir = Vector2.Left;
+                    PlayerState = PlayerCharacterState.StandDiagUp;
+                    break;
+                case >= -5 * MathF.PI / 8 and < -3 * MathF.PI / 8:
+                    shootDir = new Vector2(0f, -1f);
+                    PlayerState = PlayerCharacterState.StandLookUp;
+                    break;
+                case >= -3 * MathF.PI / 8 and < -MathF.PI / 8:
+                    shootDir = new Vector2(1f, -1f);
+                    newInputFacingDir = Vector2.Right;
+                    PlayerState = PlayerCharacterState.StandDiagUp;
+                    break;
             }
         }
         switch (PlayerState)

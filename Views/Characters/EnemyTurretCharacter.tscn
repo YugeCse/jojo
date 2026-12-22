@@ -138,9 +138,12 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_hxa28"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_1vi1t"]
+radius = 200.0
 
 [node name="EnemyTurretCharacter" type="CharacterBody2D" unique_id=433014723 node_paths=PackedStringArray("AnimatedSprite", "BodyCollisionShape", "PerceptionArea", "PerceptionAreaShape") groups=["Enemy"]]
+collision_layer = 4
+collision_mask = 2
 script = ExtResource("1_87nqi")
 AnimatedSprite = NodePath("AnimatedSprite2D")
 BodyCollisionShape = NodePath("CollisionShape2D")
@@ -153,9 +156,12 @@ shape = SubResource("RectangleShape2D_87nqi")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=953680715]
 sprite_frames = SubResource("SpriteFrames_87nqi")
-animation = &"broken"
+animation = &"down"
 
 [node name="PerceptionArea2D" type="Area2D" parent="." unique_id=1212734311]
+collision_layer = 4
+collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PerceptionArea2D" unique_id=2084133875]
-shape = SubResource("RectangleShape2D_hxa28")
+shape = SubResource("CircleShape2D_1vi1t")
+debug_color = Color(0.6999999, 0.6391909, 0.5761959, 0.42)

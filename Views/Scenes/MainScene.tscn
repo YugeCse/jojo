@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://i580m5rpcc72" path="res://Views/Props/PlantProp.tscn" id="14_r3lhv"]
 [ext_resource type="PackedScene" uid="uid://bme13stkmyqy1" path="res://Views/Props/AmmoProp.tscn" id="15_dbl1d"]
 [ext_resource type="PackedScene" uid="uid://btw1icd3e4ooo" path="res://Views/Props/SkullPanelProp.tscn" id="15_nkery"]
+[ext_resource type="PackedScene" uid="uid://bf37hf5r0e50l" path="res://Views/Characters/EnemyTurretCharacter.tscn" id="17_khgeu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rl1wr"]
 texture = ExtResource("7_rl1wr")
@@ -635,6 +636,11 @@ PatrolRadius = 50.0
 position = Vector2(2469, 145)
 Gravity = 98.0
 PatrolRadius = 50.0
+
+[node name="EnemyTurretContainer" type="Node2D" parent="." unique_id=497421446]
+
+[node name="EnemyTurretCharacter" parent="EnemyTurretContainer" unique_id=433014723 instance=ExtResource("17_khgeu")]
+position = Vector2(372, 92)
 
 [node name="PlayerCharacter" parent="." unique_id=734457267 instance=ExtResource("14_miybg")]
 position = Vector2(10, 141)
