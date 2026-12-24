@@ -89,7 +89,6 @@ public partial class EnemyCharacter : EnemyCharacterBody2D
         var hpWidthPx = 20f;
         var hpHeightPx = 2f;
         var currentHP = _CurrentHP / HP * hpWidthPx;
-        GD.Print($"CurrentHP = {currentHP}");
         var hpPosition = Vector2.Zero + new Vector2(-hpWidthPx / 2f, -16f);
         DrawRect(new Rect2(hpPosition, new Vector2(currentHP, hpHeightPx - 1)), Colors.DarkRed);
         DrawRect(new Rect2(hpPosition, new Vector2(hpWidthPx, hpHeightPx)), Colors.Black, filled: false);

@@ -19,6 +19,18 @@ public partial class MainScene : Node2D
     [Export]
     Node2D PlayerCharacter;
 
+    /// <summary>
+    /// 道具容器
+    /// </summary>
+    [Export]
+    Node2D PropsContainer;
+
+    /// <summary>
+    /// 玩家HUD显示面板
+    /// </summary>
+    [Export]
+    HeroHud PlayerHudDisplay;
+
     public override void _PhysicsProcess(double delta)
     {
         base._PhysicsProcess(delta);
@@ -27,6 +39,13 @@ public partial class MainScene : Node2D
         {
             Camera.GlobalPosition = PlayerCharacter.GlobalPosition;
         }
+        PlayerHudDisplay?.UpdateLifeCount(2);
     }
+
+    /// <summary>
+    /// 添加道具节点到容器
+    /// </summary>
+    /// <param name="child">道具节点</param>
+    private void AddChildToPropsContainer(Node2D child) => PropsContainer?.AddChild(child);
 
 }

@@ -16,9 +16,9 @@
 [ext_resource type="PackedScene" uid="uid://i4y0bdbh8ypq" path="res://Views/Props/ShelterProp.tscn" id="13_eqogu"]
 [ext_resource type="PackedScene" uid="uid://cr1pg27s2h5yc" path="res://Views/Characters/PlayerCharacter.tscn" id="14_miybg"]
 [ext_resource type="PackedScene" uid="uid://i580m5rpcc72" path="res://Views/Props/PlantProp.tscn" id="14_r3lhv"]
-[ext_resource type="PackedScene" uid="uid://bme13stkmyqy1" path="res://Views/Props/AmmoProp.tscn" id="15_dbl1d"]
 [ext_resource type="PackedScene" uid="uid://btw1icd3e4ooo" path="res://Views/Props/SkullPanelProp.tscn" id="15_nkery"]
 [ext_resource type="PackedScene" uid="uid://bf37hf5r0e50l" path="res://Views/Characters/EnemyTurretCharacter.tscn" id="17_khgeu"]
+[ext_resource type="PackedScene" uid="uid://dfsh43wbkcm24" path="res://Views/Huds/HeroHUD.tscn" id="19_khgeu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rl1wr"]
 texture = ExtResource("7_rl1wr")
@@ -243,10 +243,12 @@ tile_size = Vector2i(8, 8)
 sources/1 = SubResource("TileSetAtlasSource_rtkre")
 sources/2 = SubResource("TileSetAtlasSource_73w76")
 
-[node name="MainScene" type="Node2D" unique_id=865778081 node_paths=PackedStringArray("Camera", "PlayerCharacter")]
+[node name="MainScene" type="Node2D" unique_id=865778081 node_paths=PackedStringArray("Camera", "PlayerCharacter", "PropsContainer", "PlayerHudDisplay")]
 script = ExtResource("1_e501t")
 Camera = NodePath("Camera2D")
 PlayerCharacter = NodePath("PlayerCharacter")
+PropsContainer = NodePath("PropsContainer")
+PlayerHudDisplay = NodePath("HeroHud")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=172405541]
 limit_left = 0
@@ -666,5 +668,4 @@ position = Vector2(924, 85)
 [node name="PlayerCharacter" parent="." unique_id=734457267 instance=ExtResource("14_miybg")]
 position = Vector2(10, 141)
 
-[node name="AmmoProp" parent="." unique_id=2067440064 instance=ExtResource("15_dbl1d")]
-position = Vector2(35, 145)
+[node name="HeroHud" parent="." unique_id=454148212 instance=ExtResource("19_khgeu")]
