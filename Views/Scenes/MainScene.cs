@@ -37,7 +37,8 @@ public partial class MainScene : Node2D
         if (PlayerCharacter != null &&
             IsInstanceValid(PlayerCharacter))
         {
-            Camera.GlobalPosition = PlayerCharacter.GlobalPosition;
+            Camera.GlobalPosition =
+                PlayerCharacter.GlobalPosition;
         }
         PlayerHudDisplay?.UpdateLifeCount(2);
     }

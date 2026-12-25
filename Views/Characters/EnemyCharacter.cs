@@ -1,7 +1,9 @@
 using System;
+using System.Linq;
 using Agents.Enemies;
 using Godot;
 using Utilities;
+using Views.Bullets;
 using Views.Characters;
 
 // namespace Views.Characters;
@@ -43,10 +45,43 @@ public partial class EnemyCharacter : EnemyCharacterBody2D
         _CurrentHP = HP; //赋值当前的总血量
         if (Speed <= 0) Speed = 80.0;
         if (Gravity <= 0) Gravity = 98.0;
+        if (PerceptionTargets == null)
+            PerceptionTargets = [];
+        QueueRedraw(); //重新绘制界面
         SetProcessInput(true);
         Agent = new EnemyDefaultAgent<EnemyCharacter>(this);
+        PerceptionArea?.BodyEntered += OnBodyEnteredPerceptionArea;
+        PerceptionArea?.BodyExited += OnBodyExitedPerceptionArea;
         VisibleOnScreenNotifier.ScreenEntered += OnEnterScreenVisibleRect;
         VisibleOnScreenNotifier.ScreenExited += OnExitScreenVisibleRect;
+    }
+
+    /// <summary>
+    /// 进入感知区域
+    /// </summary>
+    /// <param name="node"></param>
+    private void OnBodyEnteredPerceptionArea(Node2D node)
+    {
+        if (node is PlayerCharacter player)
+        {
+            PerceptionTargets?.Add(player);
+            GD.Print("玩家进入敌人可视范围");
+        }
+    }
+
+    /// <summary>
+    /// 退出感知区域
+    /// </summary>
+    /// <param name="node"></param>
+    private void OnBodyExitedPerceptionArea(Node2D node)
+    {
+        if (node is PlayerCharacter player)
+        {
+            if (AttackTarget == player)
+                AttackTarget = null;
+            PerceptionTargets?.Remove(player);
+            GD.Print("玩家退出敌人可视范围");
+        }
     }
 
     /// <summary>
@@ -80,6 +115,9 @@ public partial class EnemyCharacter : EnemyCharacterBody2D
             !IsOnFloor() ? Velocity.Y + (float)(Gravity * delta) : Velocity.Y);
         UpdateAnimatedSprite(); //更新动画精灵
         MoveAndSlide();
+        var closedTarget = GetClosedPerceptionTarget();
+        if (AttackTarget == null && closedTarget != null)
+            AttackTarget = closedTarget;
     }
 
     public override void _Draw()
@@ -124,6 +162,47 @@ public partial class EnemyCharacter : EnemyCharacterBody2D
             AnimatedSprite.Animation = animName;
             AnimatedSprite.Play(); //播放新动画
         }
+    }
+
+    /// <summary>
+    /// 获取最近的一个观察对象
+    /// </summary>
+    /// <returns></returns>
+    private Node2D GetClosedPerceptionTarget()
+    {
+        if (PerceptionTargets == null ||
+           PerceptionTargets.Count == 0)
+            return null;
+        var distance = float.MaxValue;
+        Node2D resultNode = null;
+        foreach (var node in PerceptionTargets)
+        {
+            var dist =
+                node.GlobalPosition.DistanceTo(GlobalPosition);
+            if (dist < distance && dist < AttackRadius)
+            {
+                resultNode = node;
+            }
+        }
+        return resultNode;
+    }
+
+    /// <summary>
+    /// 发起攻击
+    /// </summary>
+    /// <param name="shootDir">射击方向</param>
+    public void Shoot(Vector2 shootDir)
+    {
+        var offset =
+            new Vector2(Math.Sign(shootDir.X) * 12f, 4f);
+        GetTree().Root.AddChild(new BaseBullet
+        {
+            Radius = 1f,
+            Speed = 120f,
+            BulletOwner = BulletOwner.Enemy,
+            Velocity = shootDir,
+            GlobalPosition = GlobalPosition + offset,
+        });
     }
 
     /// <summary>

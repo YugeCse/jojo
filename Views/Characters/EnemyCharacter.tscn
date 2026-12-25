@@ -261,15 +261,16 @@ animations = [{
 size = Vector2(11, 18)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_gchem"]
-radius = 29.017237
+radius = 200.0
 
-[node name="EnemyCharacter" type="CharacterBody2D" unique_id=1825914784 node_paths=PackedStringArray("VisibleOnScreenNotifier", "AnimatedSprite", "BodyCollisionShape", "NavigationAgent", "PerceptionAreaShape") groups=["Enemy"]]
+[node name="EnemyCharacter" type="CharacterBody2D" unique_id=1825914784 node_paths=PackedStringArray("VisibleOnScreenNotifier", "AnimatedSprite", "BodyCollisionShape", "PerceptionArea", "NavigationAgent", "PerceptionAreaShape") groups=["Enemy"]]
 collision_layer = 4
 collision_mask = 17
 script = ExtResource("1_cbow4")
 VisibleOnScreenNotifier = NodePath("VisibleOnScreenNotifier2D")
 AnimatedSprite = NodePath("AnimatedSprite2D")
 BodyCollisionShape = NodePath("BodyCollisionShape2D")
+PerceptionArea = NodePath("PerceptionArea2D")
 NavigationAgent = NodePath("NavigationAgent2D")
 PerceptionAreaShape = NodePath("PerceptionArea2D/CollisionShape2D")
 Speed = 60.0
@@ -286,6 +287,8 @@ shape = SubResource("RectangleShape2D_p1k7t")
 debug_color = Color(0.53803414, 0.70196074, 0.22682863, 0.41960785)
 
 [node name="PerceptionArea2D" type="Area2D" parent="." unique_id=1076082573]
+collision_layer = 4
+collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PerceptionArea2D" unique_id=319365717]
 shape = SubResource("CircleShape2D_gchem")

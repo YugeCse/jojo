@@ -29,6 +29,7 @@ public class EnemyDefaultAgent<A> : IAgent<A, EnemyAiState> where A : EnemyActor
     {
         [EnemyAiState.None] = new EnemyNoneBehavior<A>(),
         [EnemyAiState.Patrol] = new EnemyPatrolBehavior<A>(),
+        [EnemyAiState.Attack] = new EnemyAttackBehavior<A>(),
     };
 
     public IStrategy<A, EnemyAiState> ActorStrategy { get; protected set; }

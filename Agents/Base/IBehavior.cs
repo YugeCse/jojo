@@ -83,7 +83,7 @@ public interface IBehavior<A> where A : IActor
     /// <summary>
     /// 正在执行行为
     /// </summary>
-    /// <param name="Actor"></param>
-    BehaviorResult Execute(A Actor, double delta);
+    /// <param name="actor"></param>
+    BehaviorResult Execute(A actor, double delta);
 
 }

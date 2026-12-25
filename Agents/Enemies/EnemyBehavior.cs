@@ -44,7 +44,7 @@ public class EnemyNoneBehavior<A> : IBehavior<A> where A : EnemyActorBase
 #endregion
 
 
-#region EnemyPatrolBehavor 
+#region EnemyPatrolBehavior
 
 /// <summary>
 /// 敌人巡逻行为
@@ -161,3 +161,58 @@ public class EnemyPatrolBehavior<A> : IBehavior<A> where A : EnemyActorBase
 
 #endregion
 
+
+#region EnemyAttackBehavior
+
+/// <summary>
+/// 敌人攻击行为
+/// </summary>
+/// <typeparam name="A"></typeparam>
+public class EnemyAttackBehavior<A> : IBehavior<A> where A : EnemyActorBase
+{
+
+    private float _waitTime = 0f;
+
+    private readonly float CoolDownTime = 1.0f;
+
+    public void Enter(A actor)
+    {
+        _waitTime = 0f;
+        actor.Velocity = Vector2.Zero;
+    }
+
+    public BehaviorResult Execute(A actor, double delta)
+    {
+        if (actor.AttackTarget == null)
+            return BehaviorResult.Cancelled();
+        _waitTime -= (float)delta;
+        var targetPosition =
+            actor.AttackTarget.GlobalPosition;
+        var distance =
+            targetPosition.DistanceTo(actor.GlobalPosition);
+        if (distance > actor.AttackRadius)
+            return BehaviorResult.Cancelled();
+        var offset =
+            targetPosition - actor.GlobalPosition;
+        if (_waitTime <= 0f &&
+            actor is EnemyCharacter enemyCharacter)
+        {
+            var facingDir =
+                new Vector2(Math.Sign(offset.X), 0f);
+            _waitTime = CoolDownTime;
+            actor.UpdateFacingDirection(facingDir);
+            var shootDir = facingDir;
+            enemyCharacter.Shoot(shootDir);
+            return BehaviorResult.Success();
+        }
+        return BehaviorResult.Cancelled();
+    }
+
+    public void Exit(A actor)
+    {
+        _waitTime = 0f;
+        actor.Velocity = Vector2.Zero;
+    }
+}
+
+#endregion

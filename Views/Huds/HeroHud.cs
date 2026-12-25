@@ -62,8 +62,8 @@ public partial class HeroHud : CanvasLayer
                 if (childCount - 1 < 0) break;
                 var node = LifeCountContainer
                     .GetChild(childCount - 1);
-                LifeCountContainer.RemoveChild(node);
                 childCount--; //已经删除1个了，所以这里要减少
+                LifeCountContainer.RemoveChild(node);
             }
         }
     }
