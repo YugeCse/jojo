@@ -45,7 +45,8 @@ public partial class LaunchScene : Control
 
     public override void _PhysicsProcess(double delta)
     {
-        var isAcceptPressed = Input.IsActionJustPressed("ui_accept");
+        var isAcceptPressed =
+            Input.IsActionJustPressed("ui_accept");
         if (isAcceptPressed && !isClickEnterGame)
         {
             isClickEnterGame = true;
@@ -62,6 +63,11 @@ public partial class LaunchScene : Control
                 .GetFrameTexture("default", _frameIndex);
             _frameIndex = (_frameIndex + 1) % frameCount;
         }
+        var visibleRectSize =
+            GetViewport().GetVisibleRect().Size;
+        var offsetX = (visibleRectSize.X - SplashTexture.Size.X) / 2f;
+        var offsetY = (visibleRectSize.Y - SplashTexture.Size.Y) / 2f;
+        SplashTexture.Position = new Vector2(offsetX, offsetY);
     }
 
     public override void _Input(InputEvent @event)
