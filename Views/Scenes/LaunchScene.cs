@@ -7,15 +7,27 @@ using Godot;
 public partial class LaunchScene : Control
 {
 
+    /// <summary>
+    /// 主场景资源
+    /// </summary>
     [Export]
     public PackedScene MainScene;
 
+    /// <summary>
+    /// 启动图的精灵对象
+    /// </summary>
     [Export]
     public TextureRect SplashTexture;
 
+    /// <summary>
+    /// 启动图的图帧资源
+    /// </summary>
     [Export]
     public Resource LaunchSpriteFramesResource;
 
+    /// <summary>
+    /// 动画图的fps数据
+    /// </summary>
     private double animateFps;
 
     private double timerMsc = 0;
@@ -63,6 +75,14 @@ public partial class LaunchScene : Control
                 .GetFrameTexture("default", _frameIndex);
             _frameIndex = (_frameIndex + 1) % frameCount;
         }
+        AdjustSplashTexturePosition(); //调整启动时图的坐标信息
+    }
+
+    /// <summary>
+    /// 调整启动时图的坐标信息
+    /// </summary>
+    private void AdjustSplashTexturePosition()
+    {
         var visibleRectSize =
             GetViewport().GetVisibleRect().Size;
         var offsetX = (visibleRectSize.X - SplashTexture.Size.X) / 2f;

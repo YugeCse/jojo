@@ -194,14 +194,12 @@ public partial class EnemyCharacter : EnemyCharacterBody2D
     {
         var offset =
             new Vector2(Math.Sign(shootDir.X) * 12f, 4f);
-        GetTree().Root.AddChild(new BaseBullet
-        {
-            Radius = 1f,
-            Speed = 120f,
-            BulletOwner = BulletOwner.Enemy,
-            Velocity = shootDir,
-            GlobalPosition = GlobalPosition + offset,
-        });
+        GetTree().Root.AddChild(BulletFactory.Create(
+            speed: 120f,
+            shootDir: shootDir,
+            owner: BulletOwner.Enemy,
+            position: GlobalPosition + offset
+        ));
     }
 
     /// <summary>
@@ -250,7 +248,8 @@ public partial class EnemyCharacter : EnemyCharacterBody2D
         if (Agent != null) Agent = null;
         Velocity = Vector2.Zero; //清空速度
         PerceptionArea?.ActiveMonitor(false);
-        BodyCollisionShape?.SetDeferred("Disabled", false);
+        BodyCollisionShape
+            ?.SetDeferred("Disabled", false);
         AnimatedSprite.AnimationFinished += QueueFree;
         AnimatedSprite.PlayAnimation("dead"); //播放死亡动画
     }
