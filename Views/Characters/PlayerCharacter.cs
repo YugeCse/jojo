@@ -1,6 +1,7 @@
 using System;
 using Godot;
 using Jojo.Agents.Base;
+using Jojo.Globals;
 using Utilities;
 using Views.Bullets;
 using Views.Characters;
@@ -77,6 +78,11 @@ public partial class PlayerCharacter : CharacterBody2D, IActor
     private bool _isCrouching = false;
 
     /// <summary>
+    /// 弹药火力
+    /// </summary>
+    private BulletPower BulletPower = BulletPower.Base;
+
+    /// <summary>
     /// 玩家状态字段
     /// </summary>
     public PlayerCharacterState PlayerState { get; set; } = PlayerCharacterState.Idle;
@@ -84,6 +90,7 @@ public partial class PlayerCharacter : CharacterBody2D, IActor
     public override void _PhysicsProcess(double delta)
     {
         base._PhysicsProcess(delta);
+        BulletPower = GameConfig.PlayerBulletPower;
         bool onFloor = IsOnFloor();
         var inputDir = Input.GetVector(
             "ui_left", "ui_right", "ui_up", "ui_down");
@@ -250,14 +257,13 @@ public partial class PlayerCharacter : CharacterBody2D, IActor
             offset = new Vector2(_shootDir.X * 11.8f, _shootDir.Y * 8f);
         }
         if (_isActionDownPressed) offset += new Vector2(0, 6f);
-        var bullet = new BaseBullet
-        {
-            Radius = 1f,
-            Speed = 120f,
-            BulletOwner = BulletOwner.Player,
-            Velocity = _shootDir,
-            GlobalPosition = GlobalPosition + offset,
-        };
+        var bullet = BulletFactory.Create(
+            speed: 120f,
+            shootDir: _shootDir,
+            power: BulletPower,
+            owner: BulletOwner.Player,
+            position: GlobalPosition + offset
+        );
         GetTree().Root.AddChild(bullet);
     }
 

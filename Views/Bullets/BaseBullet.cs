@@ -39,7 +39,7 @@ public partial class BaseBullet : Area2D
     /// 子弹绘制的半径
     /// </summary>
     [Export]
-    public float Radius
+    public virtual float Radius
     {
         get;
         set
@@ -56,7 +56,7 @@ public partial class BaseBullet : Area2D
     /// 子弹绘制的颜色
     /// </summary>
     [Export]
-    public Color Color { get; set; } = Colors.White;
+    public virtual Color Color { get; set; } = Colors.White;
 
     /// <summary>
     /// 子弹的拥有者
@@ -149,7 +149,8 @@ public partial class BaseBullet : Area2D
         var animatedSprite = new AnimatedSprite2D
         {
             GlobalPosition = targetPosition,
-            SpriteFrames = ResourceLoader.Load("res://Assets/Resources/bullet_impact.tres") as SpriteFrames
+            SpriteFrames = ResourceLoader
+                .Load("res://Assets/Resources/bullet_impact.tres") as SpriteFrames
         };
         rootNode.AddChild(animatedSprite);
         animatedSprite.Animation = "default";

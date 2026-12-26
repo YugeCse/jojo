@@ -32,7 +32,7 @@ public partial class EnemyCharacter : EnemyCharacterBody2D
     /// <summary>
     /// 当前血量
     /// </summary>
-    private float _CurrentHP = 0;
+    private float _currentHP = 0;
 
     /// <summary>
     /// 是否已经死亡
@@ -42,11 +42,10 @@ public partial class EnemyCharacter : EnemyCharacterBody2D
     public override void _Ready()
     {
         base._Ready();
-        _CurrentHP = HP; //赋值当前的总血量
+        PerceptionTargets ??= [];
+        _currentHP = HP; //赋值当前的总血量
         if (Speed <= 0) Speed = 80.0;
         if (Gravity <= 0) Gravity = 98.0;
-        if (PerceptionTargets == null)
-            PerceptionTargets = [];
         QueueRedraw(); //重新绘制界面
         SetProcessInput(true);
         Agent = new EnemyDefaultAgent<EnemyCharacter>(this);
@@ -126,7 +125,7 @@ public partial class EnemyCharacter : EnemyCharacterBody2D
         if (IsDead) return; //不再绘制血条
         var hpWidthPx = 20f;
         var hpHeightPx = 2f;
-        var currentHP = _CurrentHP / HP * hpWidthPx;
+        var currentHP = _currentHP / HP * hpWidthPx;
         var hpPosition = Vector2.Zero + new Vector2(-hpWidthPx / 2f, -16f);
         DrawRect(new Rect2(hpPosition, new Vector2(currentHP, hpHeightPx - 1)), Colors.DarkRed);
         DrawRect(new Rect2(hpPosition, new Vector2(hpWidthPx, hpHeightPx)), Colors.Black, filled: false);
@@ -231,14 +230,14 @@ public partial class EnemyCharacter : EnemyCharacterBody2D
     {
         if (IsDead)
         {
-            _CurrentHP = 0f;
+            _currentHP = 0f;
             QueueRedraw();
             return;
         }
-        var leftHP = _CurrentHP - hurtHP;
-        _CurrentHP = leftHP < 0f ? 0f : leftHP;
+        var leftHP = _currentHP - hurtHP;
+        _currentHP = leftHP < 0f ? 0f : leftHP;
         QueueRedraw(); //重新绘制界面
-        if (_CurrentHP > 0f) return;
+        if (_currentHP > 0f) return;
         IsDead = true;
         ShowDeadEffect(); //显示死亡效果
     }

@@ -1,3 +1,5 @@
+using Views.Bullets;
+
 namespace Jojo.Globals;
 
 /// <summary>
@@ -14,5 +16,10 @@ public class GameConfig
     /// 玩家血量
     /// </summary>
     public static float PlayerLifeBlood = 200;
+
+    /// <summary>
+    /// 玩家弹药火力
+    /// </summary>
+    public static BulletPower PlayerBulletPower = BulletPower.Double;
 
 }
