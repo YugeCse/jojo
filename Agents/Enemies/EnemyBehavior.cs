@@ -190,7 +190,9 @@ public class EnemyAttackBehavior<A> : IBehavior<A> where A : EnemyActorBase
             actor.AttackTarget.GlobalPosition;
         var distance =
             targetPosition.DistanceTo(actor.GlobalPosition);
-        if (distance > actor.AttackRadius)
+        var distanceY =
+            Math.Abs(targetPosition.Y - actor.GlobalPosition.Y);
+        if (distance > actor.AttackRadius || distanceY > 32f)
             return BehaviorResult.Cancelled();
         var offset =
             targetPosition - actor.GlobalPosition;

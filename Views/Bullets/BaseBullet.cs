@@ -91,7 +91,8 @@ public partial class BaseBullet : Area2D
         AddChild(CollisionShape);
         #endregion
         #region 添加子弹离开屏幕后的处理
-        var visibleOnScreenNotifier = new VisibleOnScreenNotifier2D();
+        var visibleOnScreenNotifier
+            = new VisibleOnScreenNotifier2D();
         visibleOnScreenNotifier.ScreenExited += () =>
         {
             Velocity = Vector2.Zero;
@@ -110,15 +111,18 @@ public partial class BaseBullet : Area2D
         if (node is PlayerCharacter &&
             BulletOwner == BulletOwner.Enemy)
         {
-            GD.Print("敌人子弹与玩家发生碰撞💥");
             ShowBulletImpactEffect(); //显示子弹撞击效果
+            GD.Print("敌人子弹与玩家发生碰撞💥");
         }
         else if (node is EnemyCharacter enemyNode &&
                  BulletOwner == BulletOwner.Player)
         {
-            GD.Print("玩家子弹与敌人发生碰撞💥");
-            enemyNode.Hurt(10); //显示死亡效果
+            var power = this is PowerBullet
+                ? BulletPower.Double : BulletPower.Base;
+            enemyNode.Hurt(
+                BulletPowerUtility.GetHurtValue(power: power)); //显示死亡效果
             ShowBulletImpactEffect(); //显示子弹撞击效果
+            GD.Print("玩家子弹与敌人发生碰撞💥");
         }
     }
 

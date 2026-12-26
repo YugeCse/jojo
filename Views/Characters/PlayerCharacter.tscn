@@ -1194,7 +1194,7 @@ collision_mask = 25
 script = ExtResource("1_8kktr")
 AnimatedSprite = NodePath("AnimatedSprite2D")
 BodyCollisionShape = NodePath("BodyCollisionShape2D")
-Gravity = 130.0
+Gravity = 150.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=728163290]
 sprite_frames = SubResource("SpriteFrames_8kktr")

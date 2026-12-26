@@ -274,6 +274,7 @@ PerceptionArea = NodePath("PerceptionArea2D")
 NavigationAgent = NodePath("NavigationAgent2D")
 PerceptionAreaShape = NodePath("PerceptionArea2D/CollisionShape2D")
 Speed = 60.0
+Gravity = 98.0
 metadata/_custom_type_script = "uid://cmdyvuoxovsk6"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1654121584]

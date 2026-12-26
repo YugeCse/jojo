@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Godot;
 using Jojo.Agents.Base;
@@ -27,7 +28,10 @@ public class EnemyDefaultStrategy<A> :
         {
             var distance = ctx.Actor.GlobalPosition
                 .DistanceTo(ctx.Actor.AttackTarget.GlobalPosition);
-            if (distance <= ctx.Actor.AttackRadius)
+            var distanceY =
+                Math.Abs(ctx.Actor.GlobalPosition.Y -
+                                     ctx.Actor.AttackTarget.GlobalPosition.Y);
+            if (distance <= ctx.Actor.AttackRadius && distanceY <= 32f)
             {
                 return AgentResult.Success(EnemyAiState.Attack);
             }

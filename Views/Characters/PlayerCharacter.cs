@@ -33,7 +33,7 @@ public partial class PlayerCharacter : CharacterBody2D, IActor
     /// 地球重力
     /// </summary>
     [Export]
-    public double Gravity { get; set; } = 98;
+    public double Gravity { get; set; } = 120;
 
     /// <summary>
     /// 跳跃速度
