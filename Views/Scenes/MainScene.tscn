@@ -506,66 +506,54 @@ position = Vector2(2376, 145)
 
 [node name="EnemyCharacter" parent="EnemyContainer" unique_id=1825914784 instance=ExtResource("1_oh6pp")]
 position = Vector2(225, 102)
-Gravity = 98.0
 PatrolRadius = 45.0
 
 [node name="EnemyCharacter2" parent="EnemyContainer" unique_id=1352800961 instance=ExtResource("1_oh6pp")]
 position = Vector2(220, 159)
 Speed = 50.0
-Gravity = 98.0
 PatrolRadius = 15.0
 
 [node name="EnemyCharacter3" parent="EnemyContainer" unique_id=1071380960 instance=ExtResource("1_oh6pp")]
 position = Vector2(400, 62)
-Gravity = 98.0
 
 [node name="EnemyCharacter4" parent="EnemyContainer" unique_id=2108318969 instance=ExtResource("1_oh6pp")]
 position = Vector2(359, 141)
 Speed = 30.0
-Gravity = 98.0
 PatrolRadius = 15.0
 
 [node name="EnemyCharacter5" parent="EnemyContainer" unique_id=1233037744 instance=ExtResource("1_oh6pp")]
 position = Vector2(445, 143)
-Gravity = 98.0
 PatrolRadius = 20.0
 
 [node name="EnemyCharacter6" parent="EnemyContainer" unique_id=264157053 instance=ExtResource("1_oh6pp")]
 position = Vector2(464, 64)
-Gravity = 98.0
 PatrolRadius = 40.0
 
 [node name="EnemyCharacter7" parent="EnemyContainer" unique_id=1370066066 instance=ExtResource("1_oh6pp")]
 position = Vector2(556, 118)
 Speed = 30.0
-Gravity = 98.0
 PatrolRadius = 10.0
 
 [node name="EnemyCharacter8" parent="EnemyContainer" unique_id=1484759373 instance=ExtResource("1_oh6pp")]
 position = Vector2(645, 119)
 Speed = 30.0
-Gravity = 98.0
 PatrolRadius = 10.0
 
 [node name="EnemyCharacter9" parent="EnemyContainer" unique_id=447848609 instance=ExtResource("1_oh6pp")]
 position = Vector2(768, 166)
-Gravity = 98.0
 
 [node name="EnemyCharacter10" parent="EnemyContainer" unique_id=1444932492 instance=ExtResource("1_oh6pp")]
 position = Vector2(762, 87)
 Speed = 45.0
-Gravity = 98.0
 PatrolRadius = 20.0
 
 [node name="EnemyCharacter11" parent="EnemyContainer" unique_id=1094360245 instance=ExtResource("1_oh6pp")]
 position = Vector2(925, 55)
 Speed = 30.0
-Gravity = 98.0
 PatrolRadius = 20.0
 
 [node name="EnemyCharacter12" parent="EnemyContainer" unique_id=899194121 instance=ExtResource("1_oh6pp")]
 position = Vector2(1052, 134)
-Gravity = 98.0
 PatrolRadius = 50.0
 
 [node name="EnemyCharacter13" parent="EnemyContainer" unique_id=2063446777 instance=ExtResource("1_oh6pp")]
@@ -576,67 +564,54 @@ Gravity = 9.0
 [node name="EnemyCharacter14" parent="EnemyContainer" unique_id=987665787 instance=ExtResource("1_oh6pp")]
 position = Vector2(1209, 119)
 Speed = 35.0
-Gravity = 98.0
 PatrolRadius = 10.0
 
 [node name="EnemyCharacter15" parent="EnemyContainer" unique_id=1877346655 instance=ExtResource("1_oh6pp")]
 position = Vector2(1320, 128)
 Speed = 45.0
-Gravity = 98.0
 PatrolRadius = 20.0
 
 [node name="EnemyCharacter16" parent="EnemyContainer" unique_id=987312876 instance=ExtResource("1_oh6pp")]
 position = Vector2(1426, 103)
-Gravity = 98.0
 PatrolRadius = 50.0
 
 [node name="EnemyCharacter17" parent="EnemyContainer" unique_id=876619779 instance=ExtResource("1_oh6pp")]
 position = Vector2(1477, 143)
-Gravity = 98.0
 PatrolRadius = 50.0
 
 [node name="EnemyCharacter18" parent="EnemyContainer" unique_id=814157642 instance=ExtResource("1_oh6pp")]
 position = Vector2(1604, 87)
-Gravity = 98.0
 PatrolRadius = 50.0
 
 [node name="EnemyCharacter19" parent="EnemyContainer" unique_id=1897532244 instance=ExtResource("1_oh6pp")]
 position = Vector2(1739, 102)
-Gravity = 98.0
 PatrolRadius = 70.0
 
 [node name="EnemyCharacter20" parent="EnemyContainer" unique_id=268101063 instance=ExtResource("1_oh6pp")]
 position = Vector2(1792, 166)
-Gravity = 98.0
 PatrolRadius = 50.0
 
 [node name="EnemyCharacter21" parent="EnemyContainer" unique_id=1398047232 instance=ExtResource("1_oh6pp")]
 position = Vector2(1885, 127)
-Gravity = 98.0
 
 [node name="EnemyCharacter22" parent="EnemyContainer" unique_id=951544852 instance=ExtResource("1_oh6pp")]
 position = Vector2(1990, 128)
-Gravity = 98.0
 PatrolRadius = 50.0
 
 [node name="EnemyCharacter23" parent="EnemyContainer" unique_id=160122677 instance=ExtResource("1_oh6pp")]
 position = Vector2(2174, 94)
 Speed = 35.0
-Gravity = 98.0
 
 [node name="EnemyCharacter24" parent="EnemyContainer" unique_id=106090116 instance=ExtResource("1_oh6pp")]
 position = Vector2(2220, 167)
-Gravity = 98.0
 PatrolRadius = 70.0
 
 [node name="EnemyCharacter25" parent="EnemyContainer" unique_id=1404223256 instance=ExtResource("1_oh6pp")]
 position = Vector2(2407, 142)
-Gravity = 98.0
 PatrolRadius = 50.0
 
 [node name="EnemyCharacter26" parent="EnemyContainer" unique_id=1421900130 instance=ExtResource("1_oh6pp")]
 position = Vector2(2469, 145)
-Gravity = 98.0
 PatrolRadius = 50.0
 
 [node name="EnemyTurretContainer" type="Node2D" parent="." unique_id=497421446]

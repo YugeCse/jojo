@@ -19,6 +19,16 @@ public partial class EnemyTurretCharacter : EnemyCharacterBody2D
     public VisibleOnScreenNotifier2D VisibleOnScreenNotifier;
 
     /// <summary>
+    /// 当前是否已经死亡
+    /// </summary>
+    private bool _isDead = false;
+
+    /// <summary>
+    /// 当前血量
+    /// </summary>
+    private float _currentHP = 200f;
+
+    /// <summary>
     /// 射击冷却时间
     /// </summary>
     [Export]
@@ -57,6 +67,7 @@ public partial class EnemyTurretCharacter : EnemyCharacterBody2D
     {
         base._Ready();
         PerceptionTargets = []; //默认没有观测的对象
+        PerceptionArea?.Visible = true;
         PerceptionArea?.BodyEntered += OnBodyEnteredPerceptionArea;
         PerceptionArea?.BodyExited += OnBodyExitedPerceptionArea;
         VisibleOnScreenNotifier?.ScreenEntered += OnScreenEntered;
@@ -127,6 +138,7 @@ public partial class EnemyTurretCharacter : EnemyCharacterBody2D
     /// </summary>
     private void UpdateSprite(double delta)
     {
+        if (_isDead) return; //如果Die了，无需执行下面的逻辑
         shootTimeRecord -= (float)delta;
         var closedNode = GetClosedPerceptionTarget();
         if (closedNode != null)
@@ -163,6 +175,32 @@ public partial class EnemyTurretCharacter : EnemyCharacterBody2D
             GlobalPosition = GlobalPosition + offset,
         };
         GetTree().Root.AddChild(bullet);
+    }
+
+    /// <summary>
+    /// 被攻击，收到伤害
+    /// </summary>
+    /// <param name="hurtHP">血量</param>
+    public void Hurt(float hurtHP)
+    {
+        if (_isDead)
+        {
+            _currentHP = 0f;
+            QueueRedraw();
+            return;
+        }
+        var leftHP = _currentHP - hurtHP;
+        _currentHP = leftHP < 0f ? 0f : leftHP;
+        QueueRedraw(); //重新绘制界面
+        if (_currentHP > 0f) return;
+        _isDead = true;
+        BodyCollisionShape
+            ?.SetDeferred("disabled", true);
+        PerceptionArea
+            ?.SetDeferred("monitoring", false);
+        PerceptionArea
+            ?.SetDeferred("monitorable", false);
+        AnimatedSprite.PlayAnimation("broken"); //更新当前显示的精灵帧图像
     }
 
 }

@@ -49,6 +49,7 @@ public partial class EnemyCharacter : EnemyCharacterBody2D
         QueueRedraw(); //重新绘制界面
         SetProcessInput(true);
         Agent = new EnemyDefaultAgent<EnemyCharacter>(this);
+        PerceptionArea?.Visible = true;
         PerceptionArea?.BodyEntered += OnBodyEnteredPerceptionArea;
         PerceptionArea?.BodyExited += OnBodyExitedPerceptionArea;
         VisibleOnScreenNotifier.ScreenEntered += OnEnterScreenVisibleRect;

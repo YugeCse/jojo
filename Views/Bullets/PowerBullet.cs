@@ -33,4 +33,6 @@ public partial class PowerBullet : BaseBullet
         set;
     } = Colors.OrangeRed;
 
+    public override void _Ready() => base._Ready();
+
 }

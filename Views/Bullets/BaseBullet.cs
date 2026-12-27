@@ -114,13 +114,21 @@ public partial class BaseBullet : Area2D
             ShowBulletImpactEffect(); //显示子弹撞击效果
             GD.Print("敌人子弹与玩家发生碰撞💥");
         }
-        else if (node is EnemyCharacter enemyNode &&
-                 BulletOwner == BulletOwner.Player)
+        else if (BulletOwner == BulletOwner.Player)
         {
             var power = this is PowerBullet
                 ? BulletPower.Double : BulletPower.Base;
-            enemyNode.Hurt(
-                BulletPowerUtility.GetHurtValue(power: power)); //显示死亡效果
+            var hurtValue =
+                BulletPowerUtility.GetHurtValue(power: power);
+            switch (node)
+            {
+                case EnemyCharacter enemyNode:
+                    enemyNode.Hurt(hurtValue); //显示死亡效果
+                    break;
+                case EnemyTurretCharacter turretNode:
+                    turretNode.Hurt(hurtValue); //显示死亡效果
+                    break;
+            }
             ShowBulletImpactEffect(); //显示子弹撞击效果
             GD.Print("玩家子弹与敌人发生碰撞💥");
         }
@@ -148,7 +156,8 @@ public partial class BaseBullet : Area2D
         Velocity = Vector2.Zero;
         SetDeferred("monitoring", false);
         SetDeferred("monitorable", false);
-        CollisionShape?.SetDeferred("Disabled", true);
+        CollisionShape
+            ?.SetDeferred("Disabled", true);
         QueueFree(); //下帧从节点中删除
         var animatedSprite = new AnimatedSprite2D
         {

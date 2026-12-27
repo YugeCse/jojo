@@ -4,8 +4,6 @@
 [ext_resource type="Texture2D" uid="uid://cefucihg2urli" path="res://Assets/Textures/enemy/turret_broke.png" id="2_1vi1t"]
 [ext_resource type="Texture2D" uid="uid://7gin17en8goa" path="res://Assets/Textures/enemy/turret.png" id="2_hxa28"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_87nqi"]
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_nn4j3"]
 atlas = ExtResource("2_1vi1t")
 region = Rect2(0, 0, 18, 18)
@@ -138,6 +136,8 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_87nqi"]
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_1vi1t"]
 radius = 200.0
 
@@ -156,14 +156,15 @@ Speed = 120.0
 PatrolRadius = 0.0
 metadata/_custom_type_script = "uid://cmdyvuoxovsk6"
 
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=953680715]
+sprite_frames = SubResource("SpriteFrames_87nqi")
+animation = &"broken"
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1355531021]
 shape = SubResource("RectangleShape2D_87nqi")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=953680715]
-sprite_frames = SubResource("SpriteFrames_87nqi")
-animation = &"down"
-
 [node name="PerceptionArea2D" type="Area2D" parent="." unique_id=1212734311]
+visible = false
 collision_layer = 4
 collision_mask = 2
 
