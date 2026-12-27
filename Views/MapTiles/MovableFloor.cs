@@ -6,7 +6,7 @@ using System;
 /// <summary>
 /// 动态地块
 /// </summary>
-public partial class MovableFloor : StaticBody2D
+public partial class MovableFloor : AnimatableBody2D
 {
 
     /// <summary>
@@ -16,46 +16,56 @@ public partial class MovableFloor : StaticBody2D
     public float MoveSpeed { get; private set; } = 60;
 
     /// <summary>
-    /// 移动方向
-    /// </summary>
-    [Export]
-    public Vector2 MoveDir { get; private set; } = Vector2.Left;
-
-    /// <summary>
     /// 目标位置标记点位
     /// </summary>
     [Export]
     private Marker2D? TargetMarker;
 
-    private bool _isAttackTarget = false;
+    /// <summary>
+    /// 是否往前移动
+    /// </summary>
+    private bool _movingForward = true;
 
+    /// <summary>
+    /// 起始点
+    /// </summary>
+    private Vector2 _startPosition = Vector2.Zero;
+
+    /// <summary>
+    /// 目标点位
+    /// </summary>
     private Vector2 _targetPosition = Vector2.Zero;
 
-    private Vector2 _initialPosition = Vector2.Zero;
+    /// <summary>
+    /// 移动方向
+    /// </summary>
+    [Export]
+    public Vector2 MoveDir { get; private set; } = Vector2.Right;
 
     public override void _Ready()
     {
         base._Ready();
-        _initialPosition = GlobalPosition;
-        _targetPosition = TargetMarker?.GlobalPosition ?? Vector2.Zero;
+        _startPosition = GlobalPosition;
+        _targetPosition =
+            TargetMarker?.GlobalPosition ?? Vector2.Zero;
+        var offset = _targetPosition - _startPosition;
+        MoveDir = offset.X > 0f ? Vector2.Right : Vector2.Left;
     }
 
     public override void _PhysicsProcess(double delta)
     {
         base._PhysicsProcess(delta);
         if (TargetMarker == null) return;
-        var targetPosition =
-            TargetMarker.GlobalPosition;
-        GlobalPosition += MoveDir * MoveSpeed * (float)delta;
-        _isAttackTarget = MoveDir == Vector2.Left
-            ? GlobalPosition <= _initialPosition
-            : GlobalPosition >= targetPosition;
-        if (_isAttackTarget)
+        float distance = MoveSpeed * (float)delta;
+        GlobalPosition = GlobalPosition.MoveToward(
+            _movingForward ? _targetPosition : _startPosition,
+            distance
+        );
+        if (GlobalPosition.IsEqualApprox(_movingForward
+                                              ? _targetPosition
+                                              : _startPosition))
         {
-            _isAttackTarget = false;
-            _targetPosition = MoveDir == Vector2.Left
-                ? _initialPosition : targetPosition;
-            MoveDir = -MoveDir; //方向往反方向执行
+            _movingForward = !_movingForward;
         }
     }
 

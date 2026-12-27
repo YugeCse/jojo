@@ -10,7 +10,7 @@ region = Rect2(8.119289, 0, 39.4504, 15.386173)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8imux"]
 size = Vector2(38, 4)
 
-[node name="MovableFloor" type="StaticBody2D" unique_id=1087412930]
+[node name="MovableFloor" type="AnimatableBody2D" unique_id=600390993]
 collision_mask = 6
 script = ExtResource("1_8vryt")
 

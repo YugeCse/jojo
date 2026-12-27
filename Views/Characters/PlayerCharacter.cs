@@ -121,15 +121,6 @@ public partial class PlayerCharacter : CharacterBody2D, IActor
                 Velocity += new Vector2(0, (float)Gravity * (float)delta);
             Velocity = new Vector2(inputDir.X * (float)Speed, Velocity.Y);
         }
-        for (var i = 0; i < GetSlideCollisionCount(); i++)
-        {
-            var collide = GetSlideCollision(i);
-            var collider = collide.GetCollider();
-            if (collider is MovableFloor floor && Velocity.X == 0f)
-            {
-                Velocity = new Vector2(floor.MoveDir.X * floor.MoveSpeed, Velocity.Y);
-            }
-        }
         MoveAndSlide();
         UpdateSpriteState(input: inputDir); //更新精灵状态
     }
