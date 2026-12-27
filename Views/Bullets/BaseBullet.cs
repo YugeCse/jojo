@@ -78,6 +78,7 @@ public partial class BaseBullet : Area2D
             BulletOwner == BulletOwner.Player ?
             GlobalCollisionLayer.ENEMY :
             GlobalCollisionLayer.PLAYER, true);
+        SetCollisionMaskValue(GlobalCollisionLayer.FLOOR, false);
         #endregion
         BodyEntered += OnBodyEntered; //处理Body和子弹发生碰撞的逻辑
         #region 添加子弹的碰撞形状对象

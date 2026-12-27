@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using Views.Collisions;
 
 namespace Views.Bullets;
 
