@@ -27,6 +27,10 @@ window/stretch/scale=2.0
 
 project/assembly_name="Jojo"
 
+[editor]
+
+movie_writer/movie_file="/Users/hwang/Downloads/jojo.avi"
+
 [global_group]
 
 Enemy=""
