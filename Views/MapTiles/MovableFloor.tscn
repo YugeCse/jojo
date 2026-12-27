@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://tl80eprkjveu"]
+
+[ext_resource type="Script" uid="uid://c4ufasp6xmscd" path="res://Views/MapTiles/MovableFloor.cs" id="1_8vryt"]
+[ext_resource type="Texture2D" uid="uid://b8mslu1p065sp" path="res://Assets/Textures/tileset.png" id="2_wt61o"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wxv7t"]
+atlas = ExtResource("2_wt61o")
+region = Rect2(8.119289, 0, 39.4504, 15.386173)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8imux"]
+size = Vector2(38, 4)
+
+[node name="MovableFloor" type="Node2D" unique_id=397301281]
+script = ExtResource("1_8vryt")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=575006717]
+texture = SubResource("AtlasTexture_wxv7t")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=914279498]
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=369946327]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_8imux")

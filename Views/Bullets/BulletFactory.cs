@@ -31,9 +31,10 @@ public class BulletFactory
                 GlobalPosition = position,
             };
         }
-        return new PowerBullet {
+        return new PowerBullet
+        {
             Radius = 2f,
-            Speed = speed,
+            Speed = speed * 1.2f,
             BulletOwner = owner,
             Velocity = shootDir,
             GlobalPosition = position,
