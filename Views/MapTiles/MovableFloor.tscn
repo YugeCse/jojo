@@ -10,15 +10,13 @@ region = Rect2(8.119289, 0, 39.4504, 15.386173)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8imux"]
 size = Vector2(38, 4)
 
-[node name="MovableFloor" type="Node2D" unique_id=397301281]
+[node name="MovableFloor" type="StaticBody2D" unique_id=1087412930]
+collision_mask = 6
 script = ExtResource("1_8vryt")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=575006717]
 texture = SubResource("AtlasTexture_wxv7t")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=914279498]
-collision_mask = 6
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=369946327]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=369946327]
 position = Vector2(0, -1)
 shape = SubResource("RectangleShape2D_8imux")

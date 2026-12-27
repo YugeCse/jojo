@@ -6,20 +6,20 @@ using System;
 /// <summary>
 /// 动态地块
 /// </summary>
-public partial class MovableFloor : Node2D
+public partial class MovableFloor : StaticBody2D
 {
 
     /// <summary>
     /// 移动速度
     /// </summary>
     [Export]
-    float MoveSpeed = 60;
+    public float MoveSpeed { get; private set; } = 60;
 
     /// <summary>
     /// 移动方向
     /// </summary>
     [Export]
-    Vector2 MoveDir = Vector2.Left;
+    public Vector2 MoveDir { get; private set; } = Vector2.Left;
 
     /// <summary>
     /// 目标位置标记点位
