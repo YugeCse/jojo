@@ -267,4 +267,12 @@ public partial class PlayerCharacter : CharacterBody2D, IActor
         GetTree().Root.AddChild(bullet);
     }
 
+    /// <summary>
+    /// 受到伤害
+    /// </summary>
+    /// <param name="hurtValue">伤害值</param>
+    public void Hurt(float hurtValue)
+    {
+
+    }
 }

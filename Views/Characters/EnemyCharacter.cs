@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using System.Threading.Tasks;
 using Agents.Enemies;
 using Godot;
 using Utilities;
@@ -120,17 +121,17 @@ public partial class EnemyCharacter : EnemyCharacterBody2D
             AttackTarget = closedTarget;
     }
 
-    public override void _Draw()
-    {
-        base._Draw();
-        if (IsDead) return; //不再绘制血条
-        var hpWidthPx = 20f;
-        var hpHeightPx = 2f;
-        var currentHP = _currentHP / HP * hpWidthPx;
-        var hpPosition = Vector2.Zero + new Vector2(-hpWidthPx / 2f, -16f);
-        DrawRect(new Rect2(hpPosition, new Vector2(currentHP, hpHeightPx - 1)), Colors.DarkRed);
-        DrawRect(new Rect2(hpPosition, new Vector2(hpWidthPx, hpHeightPx)), Colors.Black, filled: false);
-    }
+    // public override void _Draw()
+    // {
+    //     base._Draw();
+    //     if (IsDead) return; //不再绘制血条
+    //     var hpWidthPx = 20f;
+    //     var hpHeightPx = 2f;
+    //     var currentHP = _currentHP / HP * hpWidthPx;
+    //     var hpPosition = Vector2.Zero + new Vector2(-hpWidthPx / 2f, -16f);
+    //     DrawRect(new Rect2(hpPosition, new Vector2(currentHP, hpHeightPx - 1)), Colors.DarkRed);
+    //     DrawRect(new Rect2(hpPosition, new Vector2(hpWidthPx, hpHeightPx)), Colors.Black, filled: false);
+    // }
 
     public override void UpdateFacingDirection(Vector2 direction)
     {
@@ -236,7 +237,11 @@ public partial class EnemyCharacter : EnemyCharacterBody2D
         var leftHP = _currentHP - hurtHP;
         _currentHP = leftHP < 0f ? 0f : leftHP;
         QueueRedraw(); //重新绘制界面
-        if (_currentHP > 0f) return;
+        if (_currentHP > 0f)
+        {
+            GenerateHurtEffectAsync(hurtHP);
+            return;
+        }
         IsDead = true;
         ShowDeadEffect(); //显示死亡效果
     }
@@ -253,5 +258,33 @@ public partial class EnemyCharacter : EnemyCharacterBody2D
             ?.SetDeferred("Disabled", false);
         AnimatedSprite.AnimationFinished += QueueFree;
         AnimatedSprite.PlayAnimation("dead"); //播放死亡动画
+    }
+
+    /// <summary>
+    /// 生成掉血效果
+    /// </summary>
+    public async Task GenerateHurtEffectAsync(float value)
+    {
+        var text = new Label
+        {
+            Theme = new Theme
+            {
+                DefaultFontSize = 8,
+            },
+            Text = $"-{(int)value}",
+            Modulate = new Color(0xff0000ff),
+            GlobalPosition = this.GlobalPosition + new Vector2(0f, -10f),
+        };
+        var root = GetTree().Root;
+        root.AddChild(text);
+        await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+        text.GlobalPosition -= text.Size / 2f;
+        var textPosition = text.Position;
+        var tween = root.CreateTween();
+        tween.Finished += () => text.QueueFree();
+        tween.SetParallel(true);
+        tween.TweenProperty(text, "modulate:a", 0f, 1f);
+        tween.TweenProperty(text, "position:y", textPosition.Y - 30f, 1f);
+        GD.Print("生成掉血效果");
     }
 }
