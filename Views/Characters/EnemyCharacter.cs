@@ -239,7 +239,7 @@ public partial class EnemyCharacter : EnemyCharacterBody2D
         QueueRedraw(); //重新绘制界面
         if (_currentHP > 0f)
         {
-            GenerateHurtEffectAsync(hurtHP);
+            _ = GenerateHurtEffectAsync(hurtHP);
             return;
         }
         IsDead = true;
