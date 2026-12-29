@@ -28,7 +28,7 @@ public partial class EnemyCharacter : EnemyCharacterBody2D
     /// <summary>
     /// 血量-HP
     /// </summary>
-    public float HP { get; set; } = 100;
+    public float HP { get; set; } = 60;
 
     /// <summary>
     /// 当前血量
@@ -47,7 +47,6 @@ public partial class EnemyCharacter : EnemyCharacterBody2D
         _currentHP = HP; //赋值当前的总血量
         if (Speed <= 0) Speed = 80.0;
         if (Gravity <= 0) Gravity = 98.0;
-        QueueRedraw(); //重新绘制界面
         SetProcessInput(true);
         Agent = new EnemyDefaultAgent<EnemyCharacter>(this);
         PerceptionArea?.Visible = true;
@@ -236,7 +235,6 @@ public partial class EnemyCharacter : EnemyCharacterBody2D
         }
         var leftHP = _currentHP - hurtHP;
         _currentHP = leftHP < 0f ? 0f : leftHP;
-        QueueRedraw(); //重新绘制界面
         if (_currentHP > 0f)
         {
             _ = GenerateHurtEffectAsync(hurtHP);
