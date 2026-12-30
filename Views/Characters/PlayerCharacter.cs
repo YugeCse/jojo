@@ -78,6 +78,17 @@ public partial class PlayerCharacter : CharacterBody2D, IActor
     private bool _isCrouching = false;
 
     /// <summary>
+    /// 是否已经死亡
+    /// </summary>
+    private bool _isDead = false;
+
+    /// <summary>
+    /// 获取是否已经死亡
+    /// </summary>
+    /// <value></value>
+    public bool IsDead { get => _isDead; }
+
+    /// <summary>
     /// 弹药火力
     /// </summary>
     private BulletPower BulletPower = BulletPower.Base;
@@ -90,6 +101,7 @@ public partial class PlayerCharacter : CharacterBody2D, IActor
     public override void _PhysicsProcess(double delta)
     {
         base._PhysicsProcess(delta);
+        if (_isDead) return; //如果已经死亡，就直接返回了
         BulletPower = GameConfig.PlayerBulletPower;
         bool onFloor = IsOnFloor();
         var inputDir = Input.GetVector(
@@ -273,6 +285,32 @@ public partial class PlayerCharacter : CharacterBody2D, IActor
     /// <param name="hurtValue">伤害值</param>
     public void Hurt(float hurtValue)
     {
+        var blood = GameConfig.PlayerLifeBlood;
+        if (blood - hurtValue <= 0f)
+        {
+            if (GameConfig.PlayerLifeCount == 1)
+            {
+                GD.Print("Game Over");
+                return;
+            }
+            ShowDeadEffect(); //显示死亡效果
+            GameConfig.PlayerLifeCount -= 1;
+        }
+        else
+        {
+            GameConfig.PlayerLifeBlood -= blood;
+        }
+    }
 
+    /// <summary>
+    /// 显示死亡效果
+    /// </summary>
+    public void ShowDeadEffect()
+    {
+        if (_isDead)
+            return;
+        _isDead = true;
+        AnimatedSprite?.PlayAnimation("dead");
+        AnimatedSprite?.AnimationFinished += () => { };
     }
 }

@@ -1,7 +1,4 @@
 using Godot;
-using Jojo.Utilities;
-using System;
-using System.Collections.Generic;
 using Utilities;
 using Views.Bullets;
 using Views.Characters;
