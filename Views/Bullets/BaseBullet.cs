@@ -1,8 +1,8 @@
-using System;
 using Godot;
-using Views.Collisions;
+using Jojo.Globals;
+using Jojo.Views.Characters;
 
-namespace Views.Bullets;
+namespace Jojo.Views.Bullets;
 
 /// <summary>
 /// 子弹基类
@@ -168,11 +168,8 @@ public partial class BaseBullet : Area2D
         };
         rootNode.AddChild(animatedSprite);
         animatedSprite.Animation = "default";
-        animatedSprite.AnimationFinished += () =>
-        {
-            //动画结束就删除这个节点
-            animatedSprite.QueueFree();
-        };
+        //动画结束就删除这个节点
+        animatedSprite.AnimationFinished += animatedSprite.QueueFree;
         animatedSprite.Play(); //开始播放动画
     }
 

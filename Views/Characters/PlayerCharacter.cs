@@ -2,9 +2,10 @@ using System;
 using Godot;
 using Jojo.Agents.Base;
 using Jojo.Globals;
-using Utilities;
-using Views.Bullets;
-using Views.Characters;
+using Jojo.Utilities;
+using Jojo.Views.Bullets;
+
+namespace Jojo.Views.Characters;
 
 /// <summary>
 /// 玩家对象

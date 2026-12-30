@@ -1,5 +1,6 @@
-using System;
 using Godot;
+
+namespace Jojo.Views.Scenes;
 
 /// <summary>
 /// 启动场景

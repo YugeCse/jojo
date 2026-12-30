@@ -1,4 +1,4 @@
-namespace Views.Collisions;
+namespace Jojo.Globals;
 
 /// <summary>
 /// 全局碰撞层

@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-namespace Views.Bullets;
+namespace Jojo.Views.Bullets;
 
 /// <summary>
 /// 子弹工厂类

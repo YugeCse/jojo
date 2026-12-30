@@ -2,7 +2,7 @@
 using System;
 using Godot;
 
-namespace Utilities;
+namespace Jojo.Utilities;
 
 /// <summary>
 /// 瞄准方向枚举

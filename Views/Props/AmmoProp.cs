@@ -1,6 +1,7 @@
-using System;
 using Godot;
-using Jojo.Views.Props;
+using Jojo.Views.Characters;
+
+namespace Jojo.Views.Props;
 
 /// <summary>
 /// 弹药道具

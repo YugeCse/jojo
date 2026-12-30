@@ -1,4 +1,4 @@
-namespace Agents.Enemies;
+namespace Jojo.Agents.Enemies;
 
 /// <summary>
 /// 敌人的AI行为状态

@@ -1,13 +1,11 @@
 using System;
-using System.Linq;
 using System.Threading.Tasks;
-using Agents.Enemies;
+using Jojo.Agents.Enemies;
 using Godot;
-using Utilities;
-using Views.Bullets;
-using Views.Characters;
+using Jojo.Utilities;
+using Jojo.Views.Bullets;
 
-// namespace Views.Characters;
+namespace Jojo.Views.Characters;
 
 /// <summary>
 /// 敌人角色对象类

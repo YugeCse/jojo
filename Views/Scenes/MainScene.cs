@@ -1,5 +1,7 @@
-using System;
 using Godot;
+using Jojo.Views.Huds;
+
+namespace Jojo.Views.Scenes;
 
 /// <summary>
 /// 主场景

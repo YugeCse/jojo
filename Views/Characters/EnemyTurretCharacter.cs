@@ -1,7 +1,8 @@
 using Godot;
-using Utilities;
-using Views.Bullets;
-using Views.Characters;
+using Jojo.Utilities;
+using Jojo.Views.Bullets;
+
+namespace Jojo.Views.Characters;
 
 /// <summary>
 /// 敌人坦克角色

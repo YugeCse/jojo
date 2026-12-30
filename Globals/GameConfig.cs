@@ -1,4 +1,4 @@
-using Views.Bullets;
+using Jojo.Views.Bullets;
 
 namespace Jojo.Globals;
 

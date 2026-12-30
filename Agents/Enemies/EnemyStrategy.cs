@@ -2,12 +2,11 @@ using System;
 using System.Collections.Generic;
 using Godot;
 using Jojo.Agents.Base;
-using Views.Characters;
 
-namespace Agents.Enemies;
+namespace Jojo.Agents.Enemies;
 
 public class EnemyDefaultStrategy<A> :
-    IStrategy<A, EnemyAiState> where A : EnemyActorBase
+    IStrategy<A, EnemyAiState> where A : IEnemyActorBase
 {
     private bool _IsRandomInit = false;
 

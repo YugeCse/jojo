@@ -1,4 +1,4 @@
-namespace Views.Characters;
+namespace Jojo.Views.Characters;
 
 /// <summary>
 /// 玩家状态

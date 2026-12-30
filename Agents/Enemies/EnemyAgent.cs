@@ -1,23 +1,14 @@
 using System.Collections.Generic;
-using System.Linq;
 using Jojo.Agents.Base;
-using Views.Characters;
 
-namespace Agents.Enemies;
+namespace Jojo.Agents.Enemies;
 
 /// <summary>
 /// 敌人默认的Agent类
 /// </summary>
-public class EnemyDefaultAgent<A> : IAgent<A, EnemyAiState> where A : EnemyActorBase
+public class EnemyDefaultAgent<A>(A actor) : IAgent<A, EnemyAiState> where A : IEnemyActorBase
 {
-
-    public EnemyDefaultAgent(A actor)
-    {
-        Actor = actor;
-        ActorStrategy = new EnemyDefaultStrategy<A>();
-    }
-
-    public A Actor { get; private set; }
+    public A Actor { get; private set; } = actor;
 
     public EnemyAiState AiState { get; private set; } = EnemyAiState.None;
 
@@ -32,7 +23,7 @@ public class EnemyDefaultAgent<A> : IAgent<A, EnemyAiState> where A : EnemyActor
         [EnemyAiState.Attack] = new EnemyAttackBehavior<A>(),
     };
 
-    public IStrategy<A, EnemyAiState> ActorStrategy { get; protected set; }
+    public IStrategy<A, EnemyAiState> ActorStrategy { get; protected set; } = new EnemyDefaultStrategy<A>();
 
     public void Update(double delta)
     {

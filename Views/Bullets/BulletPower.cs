@@ -1,4 +1,4 @@
-namespace Views.Bullets;
+namespace Jojo.Views.Bullets;
 
 /// <summary>
 /// 弹药火力

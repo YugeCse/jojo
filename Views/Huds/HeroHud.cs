@@ -1,6 +1,8 @@
 using Godot;
 using System;
 
+namespace Jojo.Views.Huds;
+
 /// <summary>
 /// 玩家HUD视图
 /// </summary>

@@ -1,7 +1,6 @@
-namespace Jojo.Views.Props;
-
-using System.Collections.Generic;
 using Godot;
+
+namespace Jojo.Views.Props;
 
 /// <summary>
 /// 道具类型

@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://dfsh43wbkcm24"]
+[gd_scene format=3 uid="uid://dtvflo2fx16q1"]
 
 [ext_resource type="Script" uid="uid://5d7l1p0b41u" path="res://Views/Huds/HeroHud.cs" id="1_0oeo6"]
 [ext_resource type="Texture2D" uid="uid://by683puum07sj" path="res://Assets/Textures/ui/player_icon_idle.png" id="1_5hw76"]

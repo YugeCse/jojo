@@ -3,6 +3,8 @@
 using Godot;
 using System;
 
+namespace Jojo.Views.MapTiles;
+
 /// <summary>
 /// 动态地块
 /// </summary>

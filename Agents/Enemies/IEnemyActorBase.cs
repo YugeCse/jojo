@@ -2,12 +2,12 @@ using System.Collections.Generic;
 using Godot;
 using Jojo.Agents.Base;
 
-namespace Agents.Enemies;
+namespace Jojo.Agents.Enemies;
 
 /// <summary>
 /// 敌人角色基类
 /// </summary>
-public interface EnemyActorBase : IActor
+public interface IEnemyActorBase : IActor
 {
 
     /// <summary>

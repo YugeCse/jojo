@@ -1,14 +1,14 @@
 using System.Collections.Generic;
-using Agents.Enemies;
+using Jojo.Agents.Enemies;
 using Godot;
 
-namespace Views.Characters;
+namespace Jojo.Views.Characters;
 
 /// <summary>
 /// 敌人CharacterBody2D
 /// </summary>
 [GlobalClass]
-public partial class EnemyCharacterBody2D : CharacterBody2D, EnemyActorBase
+public partial class EnemyCharacterBody2D : CharacterBody2D, IEnemyActorBase
 {
 
     [Export]

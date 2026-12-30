@@ -1,4 +1,4 @@
-namespace Views.Bullets;
+namespace Jojo.Views.Bullets;
 
 /// <summary>
 /// 子弹的拥有者

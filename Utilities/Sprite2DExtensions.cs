@@ -1,6 +1,6 @@
 using Godot;
 
-namespace Utilities;
+namespace Jojo.Utilities;
 
 /// <summary>
 /// 

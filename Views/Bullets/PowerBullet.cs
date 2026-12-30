@@ -1,8 +1,6 @@
 using Godot;
-using System;
-using Views.Collisions;
 
-namespace Views.Bullets;
+namespace Jojo.Views.Bullets;
 
 /// <summary>
 /// 强力弹药

@@ -1,5 +1,6 @@
 using Godot;
-using System;
+
+namespace Jojo.Utilities;
 
 /// <summary>
 /// Area2D的相关扩展

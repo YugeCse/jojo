@@ -1,8 +1,9 @@
 using System;
 using Godot;
 using Jojo.Agents.Base;
+using Jojo.Views.Characters;
 
-namespace Agents.Enemies;
+namespace Jojo.Agents.Enemies;
 
 #region EnemeyNoneBehavior
 
@@ -10,7 +11,7 @@ namespace Agents.Enemies;
 /// 敌人无行为
 /// </summary>
 /// <typeparam name="A"></typeparam>
-public class EnemyNoneBehavior<A> : IBehavior<A> where A : EnemyActorBase
+public class EnemyNoneBehavior<A> : IBehavior<A> where A : IEnemyActorBase
 {
 
     private float _RestTime = 0;
@@ -50,7 +51,7 @@ public class EnemyNoneBehavior<A> : IBehavior<A> where A : EnemyActorBase
 /// 敌人巡逻行为
 /// </summary>
 /// <typeparam name="A"></typeparam>
-public class EnemyPatrolBehavior<A> : IBehavior<A> where A : EnemyActorBase
+public class EnemyPatrolBehavior<A> : IBehavior<A> where A : IEnemyActorBase
 {
     /// <summary>
     /// 休息时长
@@ -168,7 +169,7 @@ public class EnemyPatrolBehavior<A> : IBehavior<A> where A : EnemyActorBase
 /// 敌人攻击行为
 /// </summary>
 /// <typeparam name="A"></typeparam>
-public class EnemyAttackBehavior<A> : IBehavior<A> where A : EnemyActorBase
+public class EnemyAttackBehavior<A> : IBehavior<A> where A : IEnemyActorBase
 {
 
     private float _waitTime = 0f;
