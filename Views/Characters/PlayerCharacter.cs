@@ -287,31 +287,46 @@ public partial class PlayerCharacter : CharacterBody2D, IActor
     public void Hurt(float hurtValue)
     {
         var blood = GameConfig.PlayerLifeBlood;
-        if (blood - hurtValue <= 0f)
+        if (blood > hurtValue)
+        {
+            // 玩家收到伤害
+            GameConfig.PlayerLifeBlood -= hurtValue;
+        }
+        else
         {
             if (GameConfig.PlayerLifeCount == 1)
             {
                 GD.Print("Game Over");
                 return;
             }
-            ShowDeadEffect(); //显示死亡效果
-            GameConfig.PlayerLifeCount -= 1;
-        }
-        else
-        {
-            GameConfig.PlayerLifeBlood -= blood;
+            var currentPosition = GlobalPosition;
+            ShowDeadEffect(() =>
+            {
+                GameConfig.PlayerLifeCount -= 1;
+                GameConfig.ResetPlayerLifeBlood();
+                _isDead = false;
+                PlayerState = PlayerCharacterState.Idle;
+                GlobalPosition =
+                    new Vector2(currentPosition.X, 0f);
+                BodyCollisionShape
+                    ?.SetDeferred("Disabled", false);
+                AnimatedSprite?.PlayAnimation("idle");
+            }); //显示死亡效果
         }
     }
 
     /// <summary>
     /// 显示死亡效果
     /// </summary>
-    public void ShowDeadEffect()
+    public void ShowDeadEffect(Action finish = null)
     {
         if (_isDead)
             return;
         _isDead = true;
+        BodyCollisionShape
+            ?.SetDeferred("Disabled", true);
+        if (finish != null)
+            AnimatedSprite?.AnimationFinished += finish;
         AnimatedSprite?.PlayAnimation("dead");
-        AnimatedSprite?.AnimationFinished += () => { };
     }
 }

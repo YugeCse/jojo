@@ -2,3 +2,6 @@ scopes = [{ name = "Views/Characters/EnemyCharacter.cs", pattern = "file:Views/C
 fileColors = { colors = [{ color = "yellow", scope = "Non-Project Files" }, { color = "green", scope = "Tests" }], editorTabs = true, enabled = true, projectView = true }
 [languages.go]
 gofumpt = true
+
+[spelling]
+projectWords = ["monitorable"]

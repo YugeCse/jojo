@@ -1,5 +1,6 @@
 using Godot;
 using Jojo.Globals;
+using Jojo.Utilities;
 using Jojo.Views.Characters;
 
 namespace Jojo.Views.Bullets;
@@ -109,9 +110,10 @@ public partial class BaseBullet : Area2D
     /// <param name="node"></param>
     public virtual void OnBodyEntered(Node2D node)
     {
-        if (node is PlayerCharacter &&
+        if (node is PlayerCharacter player &&
             BulletOwner == BulletOwner.Enemy)
         {
+            player.Hurt(10f);
             ShowBulletImpactEffect(); //显示子弹撞击效果
             GD.Print("敌人子弹与玩家发生碰撞💥");
         }
@@ -155,8 +157,7 @@ public partial class BaseBullet : Area2D
         var rootNode = GetTree().Root;
         var targetPosition = GlobalPosition;
         Velocity = Vector2.Zero;
-        SetDeferred("monitoring", false);
-        SetDeferred("monitorable", false);
+        this.ActiveMonitor(false);
         CollisionShape
             ?.SetDeferred("Disabled", true);
         QueueFree(); //下帧从节点中删除
