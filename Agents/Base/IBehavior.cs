@@ -29,37 +29,73 @@ public enum BehaviorStatus
     Error
 }
 
-public readonly struct BehaviorResult
+/// <summary>
+/// 行为执行结果
+/// </summary>
+public readonly struct BehaviorResult(
+    BehaviorStatus status,
+    string? reason = null,
+    object? context = null)
 {
-    public BehaviorStatus Status { get; }
-    public string ? Reason { get; }
-    public object ? Context { get; }
+    /// <summary>
+    /// 行为状态
+    /// </summary>
+    /// <value>行为状态</value>
+    public BehaviorStatus Status { get; } = status;
 
-    public BehaviorResult(
-        BehaviorStatus status,
-        string ? reason = null,
-        object ? context = null)
-    {
-        Status = status;
-        Reason = reason;
-        Context = context;
-    }
+    /// <summary>
+    /// 行为执行结果原因
+    /// </summary>
+    /// <value></value>
+    public string? Reason { get; } = reason;
 
+    /// <summary>
+    /// 行为执行数据
+    /// </summary>
+    /// <value></value>
+    public object? Context { get; } = context;
+
+    /// <summary>
+    /// 行为正在执行中
+    /// </summary>
+    /// <returns></returns>
     public static BehaviorResult Running()
-    => new (BehaviorStatus.Running, string.Empty, null);
+    => new(BehaviorStatus.Running, string.Empty, null);
 
+    /// <summary>
+    /// 行为执行成功
+    /// </summary>
+    /// <returns></returns>
     public static BehaviorResult Success()
-    => new (BehaviorStatus.Success, string.Empty, null);
+    => new(BehaviorStatus.Success, string.Empty, null);
 
-    public static BehaviorResult Failed(string reason, object ? ctx = null)
-    => new (BehaviorStatus.Failed, reason, ctx);
+    /// <summary>
+    /// 行为执行失败
+    /// </summary>
+    /// <param name="reason"></param>
+    /// <param name="ctx"></param>
+    /// <returns></returns>
+    public static BehaviorResult Failed(string reason, object? ctx = null)
+    => new(BehaviorStatus.Failed, reason, ctx);
 
+    /// <summary>
+    /// 行为被取消
+    /// </summary>
+    /// <param name="reason"></param>
+    /// <param name="ctx"></param>
+    /// <returns></returns>
     public static BehaviorResult Cancelled(string reason = "Cancelled",
-                                           object ? ctx = null)
-    => new (BehaviorStatus.Cancelled, reason, ctx);
+                                           object? ctx = null)
+    => new(BehaviorStatus.Cancelled, reason, ctx);
 
-    public static BehaviorResult Error(string reason, object ? ctx = null)
-    => new (BehaviorStatus.Error, reason, ctx);
+    /// <summary>
+    /// 执行错误
+    /// </summary>
+    /// <param name="reason"></param>
+    /// <param name="ctx"></param>
+    /// <returns></returns>
+    public static BehaviorResult Error(string reason, object? ctx = null)
+    => new(BehaviorStatus.Error, reason, ctx);
 }
 
 /// <summary>
