@@ -1,7 +1,9 @@
+using System;
 using Godot;
 using Jojo.Globals;
 using Jojo.Utilities;
 using Jojo.Views.Characters;
+using Jojo.Views.Props;
 
 namespace Jojo.Views.Bullets;
 
@@ -79,9 +81,14 @@ public partial class BaseBullet : Area2D
             BulletOwner == BulletOwner.Player ?
             GlobalCollisionLayer.ENEMY :
             GlobalCollisionLayer.PLAYER, true);
+        if (BulletOwner == BulletOwner.Player)
+        {
+            SetCollisionMaskValue(GlobalCollisionLayer.PROPS, true);
+        }
         SetCollisionMaskValue(GlobalCollisionLayer.FLOOR, false);
         #endregion
         BodyEntered += OnBodyEntered; //处理Body和子弹发生碰撞的逻辑
+        AreaEntered += OnAreaEntered; //处理子弹进入碰撞的逻辑
         #region 添加子弹的碰撞形状对象
         CollisionShape = new CollisionShape2D
         {
@@ -113,6 +120,7 @@ public partial class BaseBullet : Area2D
         if (node is PlayerCharacter player &&
             BulletOwner == BulletOwner.Enemy)
         {
+            if (player.IsDead) return;
             player.Hurt(10f);
             ShowBulletImpactEffect(); //显示子弹撞击效果
             GD.Print("敌人子弹与玩家发生碰撞💥");
@@ -126,14 +134,31 @@ public partial class BaseBullet : Area2D
             switch (node)
             {
                 case EnemyCharacter enemyNode:
+                    if (enemyNode.IsDead) return;
                     enemyNode.Hurt(hurtValue); //显示死亡效果
                     break;
                 case EnemyTurretCharacter turretNode:
+                    if (turretNode.IsDead) return;
                     turretNode.Hurt(hurtValue); //显示死亡效果
                     break;
             }
             ShowBulletImpactEffect(); //显示子弹撞击效果
             GD.Print("玩家子弹与敌人发生碰撞💥");
+        }
+    }
+
+    /// <summary>
+    /// Area2D对象进入
+    /// </summary>
+    /// <param name="area">Area2D对象</param>
+    private void OnAreaEntered(Area2D area)
+    {
+        if (BulletOwner == BulletOwner.Player)
+        {
+            if (area is BarrelProp barrel)
+            {
+                barrel.ShowExplosionEffect(); //显示爆炸效果
+            }
         }
     }
 

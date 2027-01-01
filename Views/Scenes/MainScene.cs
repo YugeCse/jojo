@@ -1,4 +1,6 @@
 using Godot;
+using Jojo.Globals;
+using Jojo.Views.Characters;
 using Jojo.Views.Huds;
 
 namespace Jojo.Views.Scenes;
@@ -33,6 +35,21 @@ public partial class MainScene : Node2D
     [Export]
     HeroHud PlayerHudDisplay;
 
+    public override void _Ready()
+    {
+        base._Ready();
+        if (PlayerCharacter is PlayerCharacter player)
+        {
+            UpdatePlayerBloodValue();
+            player.DeadCallback += () =>
+            {
+                UpdatePlayerBloodValue();
+                PlayerHudDisplay?.UpdateLifeCount(GameConfig.PlayerLifeCount);
+            };
+            player.BloodHurtCallback += UpdatePlayerBloodValue;
+        }
+    }
+
     public override void _PhysicsProcess(double delta)
     {
         base._PhysicsProcess(delta);
@@ -49,6 +66,17 @@ public partial class MainScene : Node2D
     /// 添加道具节点到容器
     /// </summary>
     /// <param name="child">道具节点</param>
-    private void AddChildToPropsContainer(Node2D child) => PropsContainer?.AddChild(child);
+    private void AddChildToPropsContainer(Node2D child) =>
+        PropsContainer?.AddChild(child);
+
+    /// <summary>
+    /// 更新玩家血量信息
+    /// </summary>
+    private void UpdatePlayerBloodValue()
+    {
+        var bloodPercent =
+            Mathf.Max(0f, GameConfig.PlayerLifeBlood / GameConfig.PlayerLifeMaxBlood);
+        PlayerHudDisplay?.UpdateLifeBlood(bloodPercent);
+    }
 
 }

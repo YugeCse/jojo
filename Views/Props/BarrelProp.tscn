@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b73trmr3dfte6"]
 
-[ext_resource type="Script" uid="uid://cof6xmowtauw" path="res://Views/Props/PropArea2D.cs" id="1_cpcsy"]
+[ext_resource type="Script" uid="uid://c4r7ds2pwm6fv" path="res://Views/Props/BarrelProp.cs" id="1_p61ui"]
 [ext_resource type="Texture2D" uid="uid://b3ob1bbu3os5x" path="res://Assets/Textures/props/barrel.png" id="2_p61ui"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rytqk"]
@@ -9,7 +9,7 @@ size = Vector2(14, 16)
 [node name="BarrelProp" type="Area2D" unique_id=2092239491 node_paths=PackedStringArray("Sprite", "CollisionShape")]
 collision_layer = 8
 collision_mask = 16
-script = ExtResource("1_cpcsy")
+script = ExtResource("1_p61ui")
 Sprite = NodePath("Sprite2D")
 CollisionShape = NodePath("CollisionShape2D")
 PropType = 1

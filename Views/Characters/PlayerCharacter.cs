@@ -99,6 +99,22 @@ public partial class PlayerCharacter : CharacterBody2D, IActor
     /// </summary>
     public PlayerCharacterState PlayerState { get; set; } = PlayerCharacterState.Idle;
 
+    /// <summary>
+    /// 是否使用NG，默认：false
+    /// </summary>
+    /// <value></value>
+    public bool UseNG { get => BulletPower == BulletPower.Double; }
+
+    /// <summary>
+    /// 玩家已经死亡
+    /// </summary>
+    public event Action DeadCallback = null;
+
+    /// <summary>
+    /// 血量收到伤害
+    /// </summary>
+    public event Action BloodHurtCallback = null;
+
     public override void _PhysicsProcess(double delta)
     {
         base._PhysicsProcess(delta);
@@ -153,45 +169,43 @@ public partial class PlayerCharacter : CharacterBody2D, IActor
         else
         {
             var inputAngle = input.Angle();
-            switch (inputAngle) //右边
+            var eightDir = inputAngle.ToEightDirVector2();
+            switch (eightDir)
             {
-                case >= -MathF.PI / 8 and < MathF.PI / 8:
+                case EightDirection.Right: //右边
                     shootDir = Vector2.Right;
                     newInputFacingDir = Vector2.Right;
                     PlayerState = PlayerCharacterState.Run;
                     break;
-                case >= MathF.PI / 8 and < 3 * MathF.PI / 8:
+                case EightDirection.RightDown: //右下
                     shootDir = new Vector2(1f, 1f);
                     newInputFacingDir = Vector2.Right;
                     PlayerState = PlayerCharacterState.StandDiagDown;
                     break;
-                case >= 3 * MathF.PI / 8 and < 5 * MathF.PI / 8:
+                case EightDirection.Down:
                     if (IsOnFloor())
-                    {
                         PlayerState = PlayerCharacterState.Crouch;
-                    }
                     break;
-                case >= 5 * MathF.PI / 8 and < 7 * MathF.PI / 8:
+                case EightDirection.LeftDown:
                     shootDir = new Vector2(-1f, 1f);
                     newInputFacingDir = Vector2.Left;
                     PlayerState = PlayerCharacterState.StandDiagDown;
                     break;
-                case >= 7 * MathF.PI / 8 and < MathF.PI:
-                case >= -MathF.PI and < -7 * MathF.PI / 8:
+                case EightDirection.Left:
                     shootDir = Vector2.Left;
                     newInputFacingDir = Vector2.Left;
                     PlayerState = PlayerCharacterState.Run;
                     break;
-                case >= -7 * MathF.PI / 8 and < -5 * MathF.PI / 8:
+                case EightDirection.LeftUp:
                     shootDir = new Vector2(-1f, -1f);
                     newInputFacingDir = Vector2.Left;
                     PlayerState = PlayerCharacterState.StandDiagUp;
                     break;
-                case >= -5 * MathF.PI / 8 and < -3 * MathF.PI / 8:
+                case EightDirection.Up:
                     shootDir = new Vector2(0f, -1f);
                     PlayerState = PlayerCharacterState.StandLookUp;
                     break;
-                case >= -3 * MathF.PI / 8 and < -MathF.PI / 8:
+                case EightDirection.RightUp:
                     shootDir = new Vector2(1f, -1f);
                     newInputFacingDir = Vector2.Right;
                     PlayerState = PlayerCharacterState.StandDiagUp;
@@ -291,18 +305,23 @@ public partial class PlayerCharacter : CharacterBody2D, IActor
         {
             // 玩家收到伤害
             GameConfig.PlayerLifeBlood -= hurtValue;
+            if (GameConfig.PlayerLifeBlood < 0f)
+                GameConfig.PlayerLifeBlood = 0f;
+            BloodHurtCallback?.Invoke();
         }
         else
         {
-            if (GameConfig.PlayerLifeCount == 1)
-            {
-                GD.Print("Game Over");
-                return;
-            }
             var currentPosition = GlobalPosition;
             ShowDeadEffect(() =>
             {
                 GameConfig.PlayerLifeCount -= 1;
+                GameConfig.PlayerLifeBlood = 0f;
+                DeadCallback?.Invoke();
+                if (GameConfig.PlayerLifeCount <= 0)
+                {
+                    GD.Print("Game Over");
+                    return;
+                }
                 GameConfig.ResetPlayerLifeBlood();
                 _isDead = false;
                 PlayerState = PlayerCharacterState.Idle;
@@ -320,9 +339,9 @@ public partial class PlayerCharacter : CharacterBody2D, IActor
     /// </summary>
     public void ShowDeadEffect(Action finish = null)
     {
-        if (_isDead)
-            return;
+        if (_isDead) return;
         _isDead = true;
+        // PlayerState = PlayerCharacterState.Dead;
         BodyCollisionShape
             ?.SetDeferred("Disabled", true);
         if (finish != null)

@@ -19,7 +19,8 @@
 [ext_resource type="PackedScene" uid="uid://btw1icd3e4ooo" path="res://Views/Props/SkullPanelProp.tscn" id="15_nkery"]
 [ext_resource type="PackedScene" uid="uid://tl80eprkjveu" path="res://Views/MapTiles/MovableFloor.tscn" id="16_2gv5e"]
 [ext_resource type="PackedScene" uid="uid://bf37hf5r0e50l" path="res://Views/Characters/EnemyTurretCharacter.tscn" id="17_khgeu"]
-[ext_resource type="PackedScene" uid="uid://dtvflo2fx16q1" path="res://Views/Huds/HeroHUD.tscn" id="19_khgeu"]
+[ext_resource type="PackedScene" uid="uid://b73trmr3dfte6" path="res://Views/Props/BarrelProp.tscn" id="17_vkdix"]
+[ext_resource type="PackedScene" uid="uid://dtvflo2fx16q1" path="res://Views/Huds/HeroHud.tscn" id="19_khgeu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rl1wr"]
 texture = ExtResource("7_rl1wr")
@@ -511,6 +512,9 @@ TargetMarker = NodePath("../TargetMarker2D")
 position = Vector2(961, 157)
 
 [node name="PropsContainer" type="Node2D" parent="." unique_id=1150382310]
+
+[node name="BarrelProp" parent="PropsContainer" unique_id=2092239491 instance=ExtResource("17_vkdix")]
+position = Vector2(247, 106)
 
 [node name="EnemyContainer" type="Node2D" parent="." unique_id=1687244146]
 

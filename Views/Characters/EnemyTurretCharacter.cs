@@ -22,6 +22,12 @@ public partial class EnemyTurretCharacter : EnemyCharacterBody2D
     private bool _isDead = false;
 
     /// <summary>
+    /// 是否已经死亡
+    /// </summary>
+    /// <value></value>
+    public bool IsDead { get => _isDead; }
+
+    /// <summary>
     /// 当前血量
     /// </summary>
     private float _currentHP = 200f;
